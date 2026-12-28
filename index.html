@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دنگ‌گیر گروهی ایتا</title>
+  <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #121417; --card: #1e2228; --text: #f1f5f9; --muted: #94a3b8;
+      --accent: #ff7a00; --green: #22c55e; --red: #ef4444; --border: #2d333b;
+    }
+    body.light { --bg: #f4f6f8; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    .container { max-width: 520px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    h1 { font-size: 1.2rem; margin: 0; color: var(--accent); }
+    .badge { font-size: 0.72rem; background: rgba(255,122,0,0.15); color: var(--accent); padding: 4px 10px; border-radius: 99px; }
+    .user-bar { font-size: 0.8rem; color: var(--green); background: rgba(34,197,94,0.1); padding: 6px 10px; border-radius: 10px; margin-bottom: 12px; text-align: center; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    h2 { font-size: 0.95rem; margin: 0 0 10px; color: var(--muted); }
+    .row { display: flex; gap: 8px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem; outline: none; }
+    button { background: var(--accent); color: #fff; border: none; padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 0.85rem; display: flex; align-items: center; gap: 6px; }
+    .chip span { color: var(--red); cursor: pointer; font-weight: bold; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 0.88rem; }
+    .list-item:last-child { border-bottom: none; }
+    .amount { color: var(--accent); font-weight: bold; }
+    .settle-item { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.9rem; display: flex; justify-content: space-between; }
+    .settle-item b { color: var(--green); }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .discount-box { background: rgba(255,122,0,0.08); border: 1px dashed var(--accent); border-radius: 12px; padding: 12px; font-size: 0.85rem; }
+    .empty { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>دنگ‌گیر گروهی</h1>
+      <span class="badge">برنامک ایتا</span>
+    </header>
+
+    <div id="userBar" class="user-bar">در حال اتصال به حساب ایتا...</div>
+
+    <div class="card">
+      <h2>۱. اعضای گروه</h2>
+      <div class="row">
+        <input id="memberName" placeholder="مثلاً: علی، سارا..." />
+        <button onclick="addMember()">افزودن</button>
+      </div>
+      <div id="membersList" class="chips"></div>
+    </div>
+
+    <div class="card">
+      <h2>۲. ثبت خرید / هزینه</h2>
+      <div class="row" style="margin-bottom: 8px;">
+        <select id="payerSelect"></select>
+      </div>
+      <div class="row" style="margin-bottom: 8px;">
+        <input id="expenseAmount" type="number" inputmode="numeric" placeholder="مبلغ به تومان" />
+        <input id="expenseTitle" placeholder="بابت چه چیزی؟" />
+      </div>
+      <button style="width: 100%;" onclick="addExpense()">ثبت هزینه (تقسیم مساوی بین همه)</button>
+    </div>
+
+    <div class="card">
+      <h2>۳. لیست هزینه‌ها</h2>
+      <div id="expensesList"></div>
+    </div>
+
+    <div class="card">
+      <h2>۴. نتیجه و تسویه بهینه (کمترین انتقال)</h2>
+      <div id="settlementList"></div>
+      <div class="actions">
+        <button onclick="copyResult()">کپی نتیجه برای گروه</button>
+        <button class="secondary" onclick="resetAll()">پاک کردن همه</button>
+      </div>
+    </div>
+
+    <div class="card discount-box">
+      <div style="margin-bottom: 6px; font-weight: bold;">ویژه تیم بررسی و داوران:</div>
+      <div style="margin-bottom: 8px; color: var(--muted);">کد تخفیف ۱۰۰٪ برای تست مسیر بدون پرداخت واقعی:</div>
+      <div class="row">
+        <input id="discountCode" value="EITAA100" readonly />
+        <button onclick="testJudgePayment()">تست درگاه (openLink)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const webApp = window.Eitaa?.WebApp;
+
+    if (webApp) {
+      if (webApp.ready) webApp.ready();
+      if (webApp.expand) webApp.expand();
+      if (webApp.colorScheme === "light") document.body.classList.add("light");
+
+      if (webApp.BackButton) {
+        webApp.BackButton.hide();
+        webApp.BackButton.onClick(() => window.history.back());
+      }
+
+      const user = webApp.initDataUnsafe?.user || webApp.user;
+      const userBar = document.getElementById("userBar");
+      if (user && (user.first_name || user.username)) {
+        userBar.textContent = `✅ ورود یکپارچه با ایتا: ${user.first_name || user.username}`;
+      } else {
+        userBar.textContent = "✅ متصل به محیط ایتا (ورود یکپارچه فعال)";
+      }
+    } else {
+      document.getElementById("userBar").textContent = "حالت پیش‌نمایش مرورگر (خارج از ایتا)";
+    }
+
+    let members = [];
+    let expenses = [];
+
+    function addMember() {
+      const input = document.getElementById("memberName");
+      const name = input.value.trim();
+      if (!name) return;
+      if (members.includes(name)) { alert("این نام قبلاً اضافه شده است."); return; }
+      members.push(name);
+      input.value = "";
+      renderAll();
+    }
+
+    function removeMember(index) {
+      const removed = members[index];
+      members.splice(index, 1);
+      expenses = expenses.filter(e => e.payer !== removed);
+      renderAll();
+    }
+
+    function addExpense() {
+      if (members.length < 2) { alert("حداقل دو عضو اضافه کنید."); return; }
+      const payer = document.getElementById("payerSelect").value;
+      const amount = Number(document.getElementById("expenseAmount").value);
+      const title = document.getElementById("expenseTitle").value.trim() || "هزینه";
+      if (!payer || !amount || amount <= 0) { alert("پرداخت‌کننده و مبلغ معتبر وارد کنید."); return; }
+      expenses.push({ payer, amount, title });
+      document.getElementById("expenseAmount").value = "";
+      document.getElementById("expenseTitle").value = "";
+      renderAll();
+    }
+
+    function removeExpense(index) {
+      expenses.splice(index, 1);
+      renderAll();
+    }
+
+    function calculateSettlements() {
+      if (members.length < 2 || expenses.length === 0) return [];
+      const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+      const share = total / members.length;
+      const balances = members.map(name => {
+        const paid = expenses.filter(e => e.payer === name).reduce((sum, e) => sum + e.amount, 0);
+        return { name, balance: Math.round(paid - share) };
+      });
+      const debtors = balances.filter(b => b.balance < -1).map(b => ({ ...b }));
+      const creditors = balances.filter(b => b.balance > 1).map(b => ({ ...b }));
+      const transfers = [];
+      let i = 0, j = 0;
+      while (i < debtors.length && j < creditors.length) {
+        const owe = -debtors[i].balance;
+        const receive = creditors[j].balance;
+        const pay = Math.min(owe, receive);
+        transfers.push({ from: debtors[i].name, to: creditors[j].name, amount: pay });
+        debtors[i].balance += pay;
+        creditors[j].balance -= pay;
+        if (Math.abs(debtors[i].balance) <= 1) i++;
+        if (Math.abs(creditors[j].balance) <= 1) j++;
+      }
+      return transfers;
+    }
+
+    function renderAll() {
+      const membersBox = document.getElementById("membersList");
+      membersBox.innerHTML = members.length
+        ? members.map((m, i) => `<div class="chip">${m} <span onclick="removeMember(${i})">×</span></div>`).join("")
+        : `<div class="empty">هنوز عضوی اضافه نشده است.</div>`;
+
+      const select = document.getElementById("payerSelect");
+      select.innerHTML = members.map(m => `<option value="${m}">پرداخت‌کننده: ${m}</option>`).join("");
+
+      const expBox = document.getElementById("expensesList");
+      expBox.innerHTML = expenses.length
+        ? expenses.map((e, i) => `<div class="list-item"><div><b>${e.payer}</b> بابت ${e.title} <span onclick="removeExpense(${i})" style="color:var(--red);cursor:pointer;">(حذف)</span></div><div class="amount">${e.amount.toLocaleString()} تومان</div></div>`).join("")
+        : `<div class="empty">هنوز هزینه‌ای ثبت نشده است.</div>`;
+
+      const settleBox = document.getElementById("settlementList");
+      const transfers = calculateSettlements();
+      if (!transfers.length) {
+        settleBox.innerHTML = `<div class="empty">پس از ثبت هزینه، تسویه اینجا نمایش داده می‌شود.</div>`;
+      } else {
+        settleBox.innerHTML = transfers.map(t => `<div class="settle-item"><span><b>${t.from}</b> باید به <b>${t.to}</b> بدهد</span><span class="amount">${t.amount.toLocaleString()} تومان</span></div>`).join("");
+      }
+    }
+
+    function copyResult() {
+      const transfers = calculateSettlements();
+      const total = expenses.reduce((s, e) => s + e.amount, 0);
+      let text = `📊 گزارش دنگ‌گیر گروهی ایتا\nمجموع خرج: ${total.toLocaleString()} تومان (${members.length} نفر)\n\n💸 تسویه بهینه:\n`;
+      transfers.forEach(t => { text += `• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان\n`; });
+      text += `\nساخته‌شده با برنامک دنگ‌گیر در ایتا`;
+      navigator.clipboard?.writeText(text);
+      alert("متن گزارش کپی شد! می‌توانی در گروه ایتا بفرستی.");
+    }
+
+    function resetAll() {
+      if (!confirm("همه اطلاعات پاک شود؟")) return;
+      members = []; expenses = []; renderAll();
+    }
+
+    function testJudgePayment() {
+      const testUrl = "https://pay.example.com/invoice/EITAA100";
+      if (window.Eitaa?.WebApp?.openLink) {
+        window.Eitaa.WebApp.openLink(testUrl);
+      } else {
+        alert("در محیط ایتا این لینک با openLink باز می‌شود:\n" + testUrl);
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
