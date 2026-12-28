@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>دنگ‌گیر گروهی ایتا</title>
+  <title>تراز | تسویه هوشمند گروهی</title>
   <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <style>
@@ -13,7 +13,7 @@
     }
     body.light { --bg: #f4f6f8; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; }
     * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
-    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); transition: background 0.2s, color 0.2s; }
     .container { max-width: 520px; margin: 0 auto; }
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     h1 { font-size: 1.2rem; margin: 0; color: var(--accent); }
@@ -36,85 +36,136 @@
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .discount-box { background: rgba(255,122,0,0.08); border: 1px dashed var(--accent); border-radius: 12px; padding: 12px; font-size: 0.85rem; }
     .empty { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 12px 0; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .help-text { font-size: 0.88rem; line-height: 1.8; color: var(--text); }
+    .help-text li { margin-bottom: 6px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>دنگ‌گیر گروهی</h1>
+      <h1>تراز | تسویه گروهی</h1>
       <span class="badge">برنامک ایتا</span>
     </header>
 
     <div id="userBar" class="user-bar">در حال اتصال به حساب ایتا...</div>
 
-    <div class="card">
-      <h2>۱. اعضای گروه</h2>
-      <div class="row">
-        <input id="memberName" placeholder="مثلاً: علی، سارا..." />
-        <button onclick="addMember()">افزودن</button>
+    <div id="homePage" class="page active">
+      <div class="card">
+        <h2>۱. اعضای گروه</h2>
+        <div class="row">
+          <input id="memberName" placeholder="مثلاً: علی، سارا..." />
+          <button onclick="addMember()">افزودن</button>
+        </div>
+        <div id="membersList" class="chips"></div>
       </div>
-      <div id="membersList" class="chips"></div>
+
+      <div class="card">
+        <h2>۲. ثبت خرید / هزینه</h2>
+        <div class="row" style="margin-bottom: 8px;">
+          <select id="payerSelect"></select>
+        </div>
+        <div class="row" style="margin-bottom: 8px;">
+          <input id="expenseAmount" type="number" inputmode="numeric" placeholder="مبلغ به تومان" />
+          <input id="expenseTitle" placeholder="بابت چه چیزی؟" />
+        </div>
+        <button style="width: 100%;" onclick="addExpense()">ثبت هزینه (تقسیم مساوی بین همه)</button>
+      </div>
+
+      <div class="card">
+        <h2>۳. لیست هزینه‌ها</h2>
+        <div id="expensesList"></div>
+      </div>
+
+      <div class="card">
+        <h2>۴. نتیجه و تسویه بهینه (کمترین انتقال)</h2>
+        <div id="settlementList"></div>
+        <div class="actions">
+          <button onclick="copyResult()">کپی نتیجه برای گروه</button>
+          <button class="secondary" onclick="resetAll()">پاک کردن همه</button>
+        </div>
+      </div>
+
+      <div class="card discount-box">
+        <div style="margin-bottom: 6px; font-weight: bold;">ویژه تیم بررسی و داوران:</div>
+        <div style="margin-bottom: 8px; color: var(--muted);">
+          کد تخفیف ۱۰۰٪ برای تست مسیر خرید بدون پرداخت واقعی:
+        </div>
+        <div class="row" style="margin-bottom: 8px;">
+          <input id="discountCode" value="EITAA100" placeholder="کد تخفیف را وارد کنید" />
+        </div>
+        <button style="width: 100%;" onclick="testJudgePayment()">تایید کد و باز کردن درگاه (openLink)</button>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <button class="secondary" style="width: 100%;" onclick="goToInnerPage()">راهنما و درباره تراز (صفحه داخلی)</button>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>۲. ثبت خرید / هزینه</h2>
-      <div class="row" style="margin-bottom: 8px;">
-        <select id="payerSelect"></select>
-      </div>
-      <div class="row" style="margin-bottom: 8px;">
-        <input id="expenseAmount" type="number" inputmode="numeric" placeholder="مبلغ به تومان" />
-        <input id="expenseTitle" placeholder="بابت چه چیزی؟" />
-      </div>
-      <button style="width: 100%;" onclick="addExpense()">ثبت هزینه (تقسیم مساوی بین همه)</button>
-    </div>
-
-    <div class="card">
-      <h2>۳. لیست هزینه‌ها</h2>
-      <div id="expensesList"></div>
-    </div>
-
-    <div class="card">
-      <h2>۴. نتیجه و تسویه بهینه (کمترین انتقال)</h2>
-      <div id="settlementList"></div>
-      <div class="actions">
-        <button onclick="copyResult()">کپی نتیجه برای گروه</button>
-        <button class="secondary" onclick="resetAll()">پاک کردن همه</button>
-      </div>
-    </div>
-
-    <div class="card discount-box">
-      <div style="margin-bottom: 6px; font-weight: bold;">ویژه تیم بررسی و داوران:</div>
-      <div style="margin-bottom: 8px; color: var(--muted);">کد تخفیف ۱۰۰٪ برای تست مسیر بدون پرداخت واقعی:</div>
-      <div class="row">
-        <input id="discountCode" value="EITAA100" readonly />
-        <button onclick="testJudgePayment()">تست درگاه (openLink)</button>
+    <div id="innerPage" class="page">
+      <div class="card">
+        <h2>راهنما و درباره تراز</h2>
+        <div class="help-text">
+          <p>«تراز» یک ابزار ساده و هوشمند برای ثبت خرج‌های مشترک در گروه‌های ایتا و محاسبه تسویه بهینه (با کمترین تعداد انتقال بین اعضا) است.</p>
+          <ul>
+            <li>اعضای گروه را اضافه کنید.</li>
+            <li>هزینه‌ها را با تعیین پرداخت‌کننده ثبت کنید.</li>
+            <li>در بخش ۴، لیست تسویه بهینه را ببینید و برای گروه کپی کنید.</li>
+            <li>تمامی محاسبات روی دستگاه شما انجام می‌شود.</li>
+          </ul>
+          <p style="color: var(--muted);">در این صفحه داخلی، دکمه بازگشت ایتا فعال است تا به صفحه اصلی برگردید.</p>
+        </div>
+        <button style="width: 100%; margin-top: 10px;" onclick="window.history.back()">بازگشت به صفحه اصلی</button>
       </div>
     </div>
   </div>
 
   <script>
     const webApp = window.Eitaa?.WebApp;
+    let currentUserName = "";
 
     if (webApp) {
       if (webApp.ready) webApp.ready();
       if (webApp.expand) webApp.expand();
       if (webApp.colorScheme === "light") document.body.classList.add("light");
 
-      if (webApp.BackButton) {
-        webApp.BackButton.hide();
-        webApp.BackButton.onClick(() => window.history.back());
-      }
-
       const user = webApp.initDataUnsafe?.user || webApp.user;
       const userBar = document.getElementById("userBar");
       if (user && (user.first_name || user.username)) {
-        userBar.textContent = `✅ ورود یکپارچه با ایتا: ${user.first_name || user.username}`;
+        currentUserName = user.first_name || user.username;
+        userBar.textContent = `✅ ورود یکپارچه با ایتا: ${currentUserName}`;
       } else {
-        userBar.textContent = "✅ متصل به محیط ایتا (ورود یکپارچه فعال)";
+        userBar.textContent = "✅ ورود یکپارچه با ایتا فعال است";
+      }
+
+      if (webApp.BackButton) {
+        webApp.BackButton.onClick(() => {
+          window.history.back();
+        });
       }
     } else {
       document.getElementById("userBar").textContent = "حالت پیش‌نمایش مرورگر (خارج از ایتا)";
     }
+
+    function onRouteChange() {
+      const hash = window.location.hash || "#/";
+      const isHome = hash === "" || hash === "#/" || hash === "#home";
+
+      document.getElementById("homePage").classList.toggle("active", isHome);
+      document.getElementById("innerPage").classList.toggle("active", !isHome);
+
+      if (webApp?.BackButton) {
+        if (isHome) webApp.BackButton.hide();
+        else webApp.BackButton.show();
+      }
+    }
+
+    function goToInnerPage() { window.location.hash = "#about"; }
+
+    window.addEventListener("popstate", onRouteChange);
+    window.addEventListener("hashchange", onRouteChange);
+    onRouteChange();
 
     let members = [];
     let expenses = [];
@@ -204,9 +255,9 @@
     function copyResult() {
       const transfers = calculateSettlements();
       const total = expenses.reduce((s, e) => s + e.amount, 0);
-      let text = `📊 گزارش دنگ‌گیر گروهی ایتا\nمجموع خرج: ${total.toLocaleString()} تومان (${members.length} نفر)\n\n💸 تسویه بهینه:\n`;
+      let text = `📊 گزارش تراز (تسویه گروهی ایتا)\nمجموع خرج: ${total.toLocaleString()} تومان (${members.length} نفر)\n\n💸 تسویه بهینه:\n`;
       transfers.forEach(t => { text += `• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان\n`; });
-      text += `\nساخته‌شده با برنامک دنگ‌گیر در ایتا`;
+      text += `\nساخته‌شده با برنامک تراز در ایتا`;
       navigator.clipboard?.writeText(text);
       alert("متن گزارش کپی شد! می‌توانی در گروه ایتا بفرستی.");
     }
@@ -217,14 +268,22 @@
     }
 
     function testJudgePayment() {
-      const testUrl = "https://pay.example.com/invoice/EITAA100";
+      const code = document.getElementById("discountCode").value.trim().toUpperCase();
+      if (code !== "EITAA100") {
+        alert("کد تخفیف نامعتبر است. برای داوران کد EITAA100 در نظر گرفته شده است.");
+        return;
+      }
+      const testUrl = "https://pay.example.com/invoice/EITAA100?discount=100";
       if (window.Eitaa?.WebApp?.openLink) {
         window.Eitaa.WebApp.openLink(testUrl);
       } else {
-        alert("در محیط ایتا این لینک با openLink باز می‌شود:\n" + testUrl);
+        alert("کد ۱۰۰٪ تایید شد. در محیط ایتا، درگاه با openLink بیرون از WebView باز می‌شود:\n" + testUrl);
       }
     }
 
+    if (currentUserName && members.length === 0) {
+      members.push(currentUserName);
+    }
     renderAll();
   </script>
 </body>
