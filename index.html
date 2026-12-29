@@ -306,4 +306,88 @@ function cpInfo(i){
   let txt=`کارت مقصد (${t.to}): ${c||'---'}\nمبلغ: ${t.amount.toLocaleString()} تومان`+(l?`\nلینک درگاه: ${l}`:'');
   navigator.clipboard&&navigator.clipboard.writeText(txt);ts("کپی شد");
 }
-function op
+function openPayM(i){
+  let t=lastTr[i];if(!t)return;pendIdx=i;let c=cardOf(t.to),l=linkOf(t.to);
+  $("mdT").textContent="💳 اعلام واریز";
+  $("mdB").innerHTML=`<b>از:</b> ${t.from}<br/><b>به:</b> ${t.to}<br/><b>مبلغ:</b> ${t.amount.toLocaleString()} ت<br/><b>کارت:</b> ${c||'---'}${l?'<br/><b>لینک درگاه:</b> ثبت شده':''}<br/><br/>شماره پیگیری یا ۴ رقم آخر کارت را وارد کن:`;
+  $("mdA").innerHTML=`<input id="refI" placeholder="شماره پیگیری / ۴ رقم کارت" style="margin-bottom:6px"/><button class="g" style="width:100%" onclick="subPay()">ثبت اعلام واریز</button>`;
+  $("md").classList.add("on");
+}
+function subPay(){
+  let i=pendIdx;if(i==null)return;let t=lastTr[i];if(!t)return;
+  let r=$("refI")?$("refI").value.trim():"";if(!r){ts("شماره پیگیری را وارد کن");return}
+  st.transfers[keyOf(t)]={status:"pending",ref:r,date:new Date().toLocaleDateString("fa-IR")};
+  sv();$("md").classList.remove("on");rn();ts("واریز اعلام شد");
+}
+function conf(i){let t=lastTr[i];if(!t)return;st.transfers[keyOf(t)]=Object.assign({},st.transfers[keyOf(t)],{status:"done",date:new Date().toLocaleDateString("fa-IR")});sv();rn();ts("دریافت تایید شد ✅")}
+function undo(i){let t=lastTr[i];if(!t)return;delete st.transfers[keyOf(t)];sv();rn();ts("بازنشانی شد")}
+
+function an(){
+  let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
+  $("s1").textContent=tot.toLocaleString()+" ت";
+  $("s2").textContent=(st.members.length?Math.round(tot/st.members.length):0).toLocaleString()+" ت";
+  let pm={};st.members.forEach(m=>pm[m]=0);st.expenses.forEach(e=>{if(pm[e.payer]!==undefined)pm[e.payer]+=e.amount});
+  let mp=Math.max(...Object.values(pm),1);
+  $("c1").innerHTML=st.members.map(m=>`<div class="br"><div><span>${m}</span><span>${pm[m].toLocaleString()}</span></div><div class="tr"><div class="fl" style="width:${Math.round(pm[m]/mp*100)}%"></div></div></div>`).join("")||`<div class="e">عضوی نیست</div>`;
+  let bc={};st.expenses.forEach(e=>{let c=e.category||"سایر";bc[c]=(bc[c]||0)+e.amount});
+  let mc=Math.max(...Object.values(bc),1);
+  $("c2").innerHTML=Object.entries(bc).map(([c,v])=>`<div class="br"><div><span>${c}</span><span>${v.toLocaleString()}</span></div><div class="tr"><div class="fl" style="width:${Math.round(v/mc*100)}%"></div></div></div>`).join("")||`<div class="e">هزینه‌ای نیست</div>`;
+}
+
+function repTxt(){
+  let tr=calc(),tot=st.expenses.reduce((s,e)=>s+e.amount,0);
+  let tx=`📊 تراز (${st.gn})\nمجموع: ${tot.toLocaleString()} ت\n\n`;
+  tr.forEach(t=>{tx+=`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} ت`;let c=cardOf(t.to),l=linkOf(t.to);if(c)tx+=` (کارت: ${c})`;if(l)tx+=`\n  لینک: ${l}`;tx+="\n"});
+  return tx;
+}
+function cp(){navigator.clipboard&&navigator.clipboard.writeText(repTxt());ts("گزارش کپی شد")}
+function shareRep(){let t=repTxt();if(navigator.share)navigator.share({title:"تراز",text:t}).catch(()=>{});else cp()}
+
+function mkL(){
+  let u=location.origin+location.pathname+"?d="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(st)))));
+  $("lb").innerHTML=`<input id="lu" readonly value="${u}" style="margin-bottom:5px"/><button style="width:100%" onclick="$('lu').select();navigator.clipboard&&navigator.clipboard.writeText($('lu').value);ts('کپی شد')">کپی لینک</button>`;
+}
+function rcp(){
+  let c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height;
+  x.fillStyle="#101626";x.fillRect(0,0,W,H);x.fillStyle="#ff7a00";x.fillRect(0,0,W,12);
+  x.fillStyle="#fff";x.font="bold 28px Tahoma";x.textAlign="center";x.fillText("رسید تسویه تراز",W/2,62);
+  x.fillStyle="#ff9a2e";x.font="18px Tahoma";x.fillText(st.gn+" | مجموع: "+st.expenses.reduce((s,e)=>s+e.amount,0).toLocaleString()+" ت",W/2,102);
+  x.textAlign="right";x.fillStyle="#fff";x.font="18px Tahoma";let y=160;
+  calc().forEach(t=>{x.fillText(`${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} ت`,W-30,y);y+=38});
+  let a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="taraz-receipt.png";a.click();ts("رسید دانلود شد");
+}
+function demo(){
+  st={gn:"سفر شمال",bg:2500000,card:"6037-9977-1234-5678",plink:"",cards:{},links:{},members:["آرمین","سارا","علی","مریم"],transfers:{},codeOk:false,expenses:[
+    {payer:"آرمین",amount:400000,title:"بنزین",category:"سفر",parts:["آرمین","سارا","علی","مریم"]},
+    {payer:"سارا",amount:850000,title:"شام",category:"غذا",parts:["آرمین","سارا","علی","مریم"]},
+    {payer:"علی",amount:600000,title:"ویلا",category:"اقامت",parts:["آرمین","سارا","علی","مریم"]}
+  ]};sv();rn();ts("نمونه بارگذاری شد");
+}
+function rst(){if(confirm("پاک شود؟")){st={gn:"گروه بدون نام",bg:0,card:"",plink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};sv();rn();ts("پاک شد")}}
+
+function chkCode(){
+  if(($("cd").value||"").trim().toUpperCase()==="EITAA100"){st.codeOk=true;sv();rn();ts("کد EITAA100 معتبر است")}
+  else{st.codeOk=false;sv();$("codeStatus").innerHTML=`<div style="color:var(--r);font-size:.76rem">❌ کد نامعتبر (داوران: EITAA100)</div>`;ts("کد نامعتبر")}
+}
+function prevInv(){
+  if(($("cd").value||"").trim().toUpperCase()!=="EITAA100"){ts("کد EITAA100 را بزن");return}
+  st.codeOk=true;sv();rn();
+  $("mdT").textContent="🧾 پیش‌نمایش فاکتور آزمایشی داوران";
+  $("mdB").innerHTML=`عنوان: اشتراک ویژه تراز<br/>کد تخفیف: EITAA100 (۱۰۰٪)<br/>مبلغ اصلی: ۵۰,۰۰۰ ت<br/>قابل پرداخت: <b style="color:var(--g)">۰ تومان</b><br/><br/><span style="color:#ffbe55">فقط فاکتور آزمایشی برای داوران؛ بدون تراکنش بانکی واقعی.</span>`;
+  $("mdA").innerHTML=`<button class="s" style="width:100%" onclick="document.getElementById('md').classList.remove('on')">متوجه شدم</button>`;
+  $("md").classList.add("on");
+}
+function openPay(){
+  if(($("cd").value||"").trim().toUpperCase()!=="EITAA100"){ts("کد EITAA100 را بزن");return}
+  let u="https://arminasaki558-droid.github.io/dang-gir/pay.html?code=EITAA100";
+  const wa=window.Eitaa&&window.Eitaa.WebApp;
+  if(wa&&wa.openLink){wa.openLink(u);st.codeOk=true;sv();rn()}else{window.open(u,"_blank");ts("درگاه آزمایشی باز شد")}
+}
+
+ld();
+if(ename&&!st.members.length){st.members.push(ename);sv()}
+rn();
+route();
+</script>
+</body>
+</html>
