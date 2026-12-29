@@ -3,24 +3,26 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>درگاه پرداخت تراز</title>
+<title>درگاه آزمایشی داوران - تراز</title>
 <style>
 body{margin:0;padding:20px;background:#0f1217;color:#f1f5f9;font-family:Tahoma,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh}
 .box{width:100%;max-width:420px;background:#1a1f27;border:1px solid #2d3542;border-radius:16px;padding:18px;text-align:center}
-h2{color:#ff7a00;margin:0 0 8px;font-size:1.1rem}
+h2{color:#ff7a00;margin:0 0 8px;font-size:1.05rem}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #2d3542;font-size:.85rem;text-align:right}
-.ok{background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.35);padding:6px 12px;border-radius:99px;display:inline-block;margin:12px 0;font-size:.8rem}
-button{width:100%;background:#ff7a00;color:#fff;border:none;padding:12px;border-radius:10px;font-weight:bold;font-size:.9rem}
+.warn{background:rgba(42,133,255,.12);border:1px solid rgba(42,133,255,.35);color:#bfe0ff;border-radius:10px;padding:9px;font-size:.78rem;line-height:1.7;margin:10px 0;text-align:right}
+button{width:100%;background:#2a85ff;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:bold;font-size:.86rem}
 </style>
 </head>
 <body>
 <div class="box">
-  <h2>درگاه پرداخت تراز</h2>
+  <h2>درگاه آزمایشی داوران تراز</h2>
   <div class="row"><span>کد تخفیف:</span><b>EITAA100 (۱۰۰٪)</b></div>
   <div class="row"><span>مبلغ اصلی:</span><span>۵۰,۰۰۰ تومان</span></div>
   <div class="row"><span>مبلغ قابل پرداخت:</span><b style="color:#22c55e">۰ تومان</b></div>
-  <div class="ok">✅ کد تخفیف داوران اعمال شد</div>
-  <button onclick="this.textContent='✅ پرداخت آزمایشی با موفقیت تایید شد';this.style.background='#22c55e'">تایید پرداخت آزمایشی (۰ تومان)</button>
+  <div class="warn">
+    ⚠️ این صفحه فقط برای بررسی مسیر درگاه توسط تیم داوری است؛ هیچ اتصالی به بانک یا کسر وجه واقعی وجود ندارد.
+  </div>
+  <button onclick="this.textContent='✅ فاکتور آزمایشی بررسی شد (بدون تراکنش بانکی)';this.style.background='#22c55e'">تایید بررسی فاکتور آزمایشی</button>
 </div>
 </body>
 </html>
