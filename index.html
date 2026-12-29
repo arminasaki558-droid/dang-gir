@@ -3,68 +3,97 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>تراز ۲.۰ | هاب مالی هوشمند</title>
+<meta name="theme-color" content="#ff7a00"/>
+<title>تراز ۳.۰ | هاب مالی هوشمند گروهی</title>
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <style>
 :root{--bg:#0f1217;--card:#1a1f27;--card2:#232a35;--text:#f1f5f9;--muted:#94a3b8;--accent:#ff7a00;--blue:#2a85ff;--green:#22c55e;--red:#ef4444;--border:#2d3542}
 body.light{--bg:#f4f6f9;--card:#fff;--card2:#eef2f7;--text:#1e293b;--muted:#64748b;--border:#dde4ee}
-*{box-sizing:border-box;font-family:Tahoma,sans-serif}
-body{margin:0;padding:12px 12px 80px;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box;font-family:Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px 12px 82px;background:var(--bg);color:var(--text);transition:.2s}
 .wrap{max-width:540px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-h1{font-size:1.05rem;margin:0;color:var(--accent)}
-.badge{font-size:.7rem;background:rgba(255,122,0,.16);color:var(--accent);padding:4px 10px;border-radius:99px;font-weight:bold}
-.ubar{font-size:.78rem;color:var(--green);background:rgba(34,197,94,.12);padding:6px 10px;border-radius:10px;margin-bottom:10px;text-align:center;border:1px solid rgba(34,197,94,.25)}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px}
-h2{font-size:.88rem;margin:0 0 8px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
-.row{display:flex;gap:7px;margin-bottom:7px}.row>*{flex:1}
-input,select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:.85rem;outline:none}
-button{background:var(--accent);color:#fff;border:none;padding:9px 11px;border-radius:10px;font-size:.84rem;font-weight:bold;cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
+h1{font-size:1.02rem;margin:0;color:var(--accent)}
+.topbtns{display:flex;gap:5px}
+.tbtn{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:9px;font-size:.72rem;cursor:pointer}
+.badge{font-size:.68rem;background:rgba(255,122,0,.16);color:var(--accent);padding:3px 8px;border-radius:99px;font-weight:bold}
+.ubar{font-size:.75rem;color:var(--green);background:rgba(34,197,94,.12);padding:5px 9px;border-radius:9px;margin-bottom:9px;text-align:center;border:1px solid rgba(34,197,94,.25)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px;margin-bottom:9px}
+h2{font-size:.85rem;margin:0 0 7px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:5px}
+.row{display:flex;gap:6px;margin-bottom:6px}.row>*{flex:1}
+input,select{width:100%;padding:8px 9px;border-radius:9px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:.82rem;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+button{background:var(--accent);color:#fff;border:none;padding:8px 10px;border-radius:9px;font-size:.82rem;font-weight:bold;cursor:pointer;transition:.12s}
+button:active{transform:scale(.97)}
 button.sec{background:var(--card2);color:var(--text);border:1px solid var(--border)}
-button.blue{background:var(--blue)}button.green{background:var(--green)}button.danger{background:rgba(239,68,68,.18);color:var(--red);border:1px solid rgba(239,68,68,.35)}
-button.sm{padding:6px 9px;font-size:.76rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{background:var(--card2);border:1px solid var(--border);padding:4px 10px;border-radius:99px;font-size:.8rem;display:flex;align-items:center;gap:5px}
+button.blue{background:var(--blue)}button.green{background:var(--green)}
+button.danger{background:rgba(239,68,68,.18);color:var(--red);border:1px solid rgba(239,68,68,.35)}
+button.sm{padding:5px 8px;font-size:.74rem}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{background:var(--card2);border:1px solid var(--border);padding:4px 9px;border-radius:99px;font-size:.78rem;display:flex;align-items:center;gap:5px}
 .chip b{color:var(--red);cursor:pointer}
-.item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border);font-size:.84rem}
+.item{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed var(--border);font-size:.82rem}
 .item:last-child{border-bottom:none}
-.amt{color:var(--accent);font-weight:bold}
-.stl{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);padding:9px 10px;border-radius:10px;margin-bottom:6px;font-size:.85rem;display:flex;justify-content:space-between}
+.amt{color:var(--accent);font-weight:bold;white-space:nowrap}
+.stl{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);padding:8px 9px;border-radius:9px;margin-bottom:6px;font-size:.83rem;display:flex;justify-content:space-between;align-items:center}
 .stl b{color:var(--green)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:7px}
-.empty{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0}
+.stl.done{opacity:.55;text-decoration:line-through}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.empty{color:var(--muted);font-size:.8rem;text-align:center;padding:8px 0}
 .page{display:none}.page.on{display:block}
-.jbox{background:rgba(255,122,0,.07);border:1px dashed var(--accent);border-radius:12px;padding:10px;font-size:.82rem}
-.nav{position:fixed;bottom:0;left:0;right:0;height:60px;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);z-index:50}
-.nav button{background:transparent;color:var(--muted);border:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.72rem;gap:2px;font-weight:normal}
+.jbox{background:rgba(255,122,0,.07);border:1px dashed var(--accent);border-radius:12px;padding:10px;font-size:.81rem}
+.nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:var(--card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);z-index:50}
+.nav button{background:transparent;color:var(--muted);border:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7rem;gap:2px;font-weight:normal}
 .nav button.on{color:var(--accent);font-weight:bold}
-.nav span{font-size:1.1rem}
-.stat{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
-.box{background:var(--card2);border-radius:10px;padding:8px;text-align:center;border:1px solid var(--border)}
-.box b{display:block;color:var(--accent);font-size:1rem;margin-top:3px}
-.bar{margin-bottom:8px;font-size:.8rem}
-.bar div:first-child{display:flex;justify-content:space-between;margin-bottom:3px}
-.trk{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.nav span{font-size:1.08rem}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
+.box{background:var(--card2);border-radius:10px;padding:7px;text-align:center;border:1px solid var(--border);font-size:.76rem}
+.box b{display:block;color:var(--accent);font-size:.96rem;margin-top:2px}
+.bar{margin-bottom:7px;font-size:.79rem}
+.bar div:first-child{display:flex;justify-content:space-between;margin-bottom:2px}
+.trk{height:7px;background:var(--card2);border-radius:99px;overflow:hidden}
 .fil{height:100%;background:linear-gradient(90deg,#ff7a00,#ffb347);border-radius:99px}
-#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%) translateY(-80px);background:#22c55e;color:#fff;padding:8px 15px;border-radius:99px;font-size:.8rem;font-weight:bold;transition:.25s;z-index:99}
+#toast{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-80px);background:#22c55e;color:#fff;padding:7px 14px;border-radius:99px;font-size:.78rem;font-weight:bold;transition:.25s;z-index:200;white-space:nowrap}
 #toast.on{transform:translateX(-50%) translateY(0)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
+#modal.on{display:flex}
+.mbox{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;max-width:420px;width:100%;text-align:center}
+.wave{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:34px;margin:10px 0}
+.wave i{width:5px;background:var(--accent);border-radius:4px;animation:wv .8s infinite ease-in-out}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes wv{0%,100%{height:8px}50%{height:32px}}
+.conf{position:fixed;width:8px;height:8px;z-index:400;pointer-events:none;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(540deg);opacity:0}}
 </style>
 </head>
 <body>
 <div id="toast"></div>
+<div id="modal"><div class="mbox">
+  <h2 style="justify-content:center;color:var(--accent);font-size:1rem">🔊 گزارش گویای تسویه</h2>
+  <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="vtext" style="font-size:.88rem;line-height:1.8;text-align:right;background:var(--card2);padding:10px;border-radius:10px"></div>
+  <button style="width:100%;margin-top:10px" onclick="closeModal()">بستن</button>
+</div></div>
+
 <div class="wrap">
-<header><h1>تراز ۲.۰ | هاب مالی هوشمند</h1><span class="badge">برنامک ایتا</span></header>
+<header>
+  <h1>تراز ۳.۰ | هاب مالی هوشمند</h1>
+  <div class="topbtns"><button class="tbtn" onclick="toggleTheme()">🌓 تم</button></div>
+</header>
 <div id="ubar" class="ubar">در حال راه‌اندازی...</div>
 
-<!-- تب ۱: خانه -->
 <div id="p-home" class="page on">
   <div class="card">
-    <h2><span>🏷️ گروه فعلی</span><button class="sec sm" onclick="demo()">بارگذاری نمونه سفر</button></h2>
-    <input id="gname" placeholder="نام گروه (مثلاً سفر شمال)" oninput="st.gname=this.value;save()"/>
+    <h2><span>🏷️ گروه و بودجه</span><button class="sec sm" onclick="demo()">نمونه سفر</button></h2>
+    <div class="row">
+      <input id="gname" placeholder="نام گروه (مثلاً سفر شمال)" oninput="st.gname=this.value;save()"/>
+      <input id="budget" type="number" inputmode="numeric" placeholder="سقف بودجه (اختیاری)" oninput="st.budget=Number(this.value)||0;save();render()"/>
+    </div>
+    <div id="budBox"></div>
   </div>
   <div class="card">
-    <h2>۱. اعضای گروه</h2>
+    <h2><span>۱. اعضای گروه</span><button class="sec sm" onclick="reqContact()">📇 دعوت با مخاطب</button></h2>
     <div class="row"><input id="mname" placeholder="مثلاً: علی، سارا..."/><button onclick="addM()">افزودن</button></div>
     <div id="mlist" class="chips"></div>
   </div>
@@ -82,12 +111,17 @@ button.sm{padding:6px 9px;font-size:.76rem}
       <select id="mode" onchange="renderParts()">
         <option value="all">تقسیم مساوی بین همه اعضا</option>
         <option value="some">تقسیم فقط بین انتخاب‌شده‌ها</option>
+        <option value="weight">تقسیم وزنی / سهمی (مثلاً 2,1,1)</option>
       </select>
     </div>
     <div id="parts" class="chips" style="display:none"></div>
-    <button style="width:100%;margin-top:7px" onclick="addE()">ثبت هزینه در تراز</button>
+    <button style="width:100%;margin-top:6px" onclick="addE()">ثبت هزینه در تراز</button>
   </div>
-  <div class="card"><h2>۳. لیست هزینه‌ها</h2><div id="elist"></div></div>
+  <div class="card">
+    <h2><span>۳. لیست هزینه‌ها</span><span id="ecount" style="font-size:.75rem"></span></h2>
+    <div class="row"><input id="q" placeholder="جستجو در هزینه‌ها..." oninput="render()"/></div>
+    <div id="elist"></div>
+  </div>
   <div class="card">
     <h2>۴. تسویه بهینه (کمترین انتقال)</h2>
     <div id="slist"></div>
@@ -95,9 +129,13 @@ button.sm{padding:6px 9px;font-size:.76rem}
       <button onclick="copyRes()">کپی گزارش</button>
       <button class="blue" onclick="speak()">🔊 خواندن با صدا</button>
     </div>
+    <div class="grid2" style="margin-top:6px">
+      <button class="green" onclick="shareReport()">📤 اشتراک‌گذاری</button>
+      <button class="sec" onclick="celebrate()">🎉 جشن تسویه</button>
+    </div>
     <div class="grid3">
       <button class="sec" onclick="tab('ana')">📊 تحلیل</button>
-      <button class="sec" onclick="tab('lnk')">🔗 لینک گروه</button>
+      <button class="sec" onclick="tab('lnk')">🔗 لینک/رسید</button>
       <button class="danger" onclick="reset()">🗑️ پاک</button>
     </div>
   </div>
@@ -107,28 +145,26 @@ button.sm{padding:6px 9px;font-size:.76rem}
   </div>
 </div>
 
-<!-- تب ۲: تحلیل -->
 <div id="p-ana" class="page">
   <div class="card">
-    <h2>📊 داشبورد تحلیل گروه</h2>
+    <h2>📊 داشبورد تحلیل هوشمند</h2>
     <div class="stat">
       <div class="box">مجموع خرج<b id="s1">۰</b></div>
       <div class="box">میانگین سرانه<b id="s2">۰</b></div>
       <div class="box">تعداد هزینه<b id="s3">۰</b></div>
       <div class="box">گران‌ترین<b id="s4">۰</b></div>
     </div>
+    <div id="budAna"></div>
   </div>
   <div class="card"><h2>📈 پرداختی هر عضو</h2><div id="c1"></div></div>
   <div class="card"><h2>🍕 تفکیک دسته‌ها</h2><div id="c2"></div></div>
 </div>
 
-<!-- تب ۳: لینک و رسید -->
 <div id="p-lnk" class="page">
   <div class="card">
     <h2>🔗 همگام‌سازی گروهی</h2>
-    <p style="font-size:.83rem;color:var(--muted)">لینک فشرده بساز و در گروه ایتا بفرست تا بقیه هم همین خرج‌ها را ببینند.</p>
     <button style="width:100%" onclick="makeLink()">ساخت لینک گروه</button>
-    <div id="lbox" style="margin-top:8px"></div>
+    <div id="lbox" style="margin-top:7px"></div>
   </div>
   <div class="card">
     <h2>🧾 رسید تصویری PNG</h2>
@@ -137,11 +173,10 @@ button.sm{padding:6px 9px;font-size:.76rem}
   </div>
 </div>
 
-<!-- تب ۴: درباره -->
 <div id="p-abt" class="page">
   <div class="card">
-    <h2>ℹ️ درباره تراز ۲.۰</h2>
-    <p style="font-size:.86rem;line-height:1.8">هاب مالی هوشمند گروه‌های ایتا با الگوریتم تسویه بهینه، تحلیل گرافیکی، حافظه دائمی و لینک همگام‌سازی گروهی. در این صفحه داخلی دکمه بازگشت ایتا فعال است.</p>
+    <h2>ℹ️ درباره تراز ۳.۰</h2>
+    <p style="font-size:.85rem;line-height:1.8">هاب مالی هوشمند گروه‌های ایتا با الگوریتم دقیق کمترین انتقال، تقسیم وزنی، بودجه هوشمند، تحلیل گرافیکی، گزارش گویا، حافظه دائمی و لینک همگام‌سازی گروهی. در این صفحه داخلی دکمه بازگشت ایتا فعال است.</p>
   </div>
 </div>
 </div>
@@ -149,73 +184,96 @@ button.sm{padding:6px 9px;font-size:.76rem}
 <nav class="nav">
   <button id="n-home" class="on" onclick="tab('home')"><span>⚖️</span>تسویه</button>
   <button id="n-ana" onclick="tab('ana')"><span>📊</span>تحلیل</button>
-  <button id="n-lnk" onclick="tab('lnk')"><span>🔗</span>لینک گروه</button>
+  <button id="n-lnk" onclick="tab('lnk')"><span>🔗</span>لینک/رسید</button>
   <button id="n-abt" onclick="tab('abt')"><span>ℹ️</span>درباره</button>
 </nav>
 
 <script>
-const KEY="taraz_v21";
-let st={gname:"گروه بدون نام",members:[],expenses:[]};
+const KEY="taraz_v30";
+let st={gname:"گروه بدون نام",budget:0,members:[],expenses:[],done:[]};
 let ename="";
-
-function toast(m){let t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+const $=id=>document.getElementById(id);
+function toast(m){let t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function load(){
   const d=new URLSearchParams(location.search).get("d");
-  if(d){try{let o=JSON.parse(decodeURIComponent(escape(atob(d))));if(o&&Array.isArray(o.members)){st=o;save();toast("گروه از لینک بارگذاری شد")}}catch(e){}return}
-  try{let r=localStorage.getItem(KEY);if(r){let o=JSON.parse(r);if(o&&Array.isArray(o.members))st=o}}catch(e){}
+  if(d){try{let o=JSON.parse(decodeURIComponent(escape(atob(d))));if(o&&Array.isArray(o.members)){st=Object.assign(st,o);save();toast("گروه از لینک بارگذاری شد")}}catch(e){}return}
+  try{let r=localStorage.getItem(KEY);if(r){let o=JSON.parse(r);if(o&&Array.isArray(o.members))st=Object.assign(st,o)}}catch(e){}
 }
 
-// SDK ایتا
 const wa=window.Eitaa&&window.Eitaa.WebApp;
 if(wa){
   if(wa.ready)wa.ready();
   if(wa.expand)wa.expand();
   if(wa.colorScheme==="light")document.body.classList.add("light");
   const u=(wa.initDataUnsafe&&wa.initDataUnsafe.user)||wa.user;
-  if(u&&(u.first_name||u.username)){ename=u.first_name||u.username;document.getElementById("ubar").textContent="✅ ورود یکپارچه با ایتا: "+ename}
-  else document.getElementById("ubar").textContent="✅ ورود یکپارچه با ایتا فعال است";
+  if(u&&(u.first_name||u.username)){ename=u.first_name||u.username;$("ubar").textContent="✅ ورود یکپارچه با ایتا: "+ename}
+  else $("ubar").textContent="✅ ورود یکپارچه با ایتا فعال است";
   if(wa.BackButton){wa.BackButton.onClick(()=>{let p=document.querySelector(".page.on");if(p&&p.id!=="p-home")tab("home");else history.back()})}
 }else{
-  document.getElementById("ubar").textContent="✅ آماده است (پیش‌نمایش مرورگر)";
+  $("ubar").textContent="✅ آماده است (پیش‌نمایش مرورگر)";
 }
+
+function haptic(){try{wa&&wa.HapticFeedback&&wa.HapticFeedback.impactOccurred&&wa.HapticFeedback.impactOccurred("medium")}catch(e){}}
+function toggleTheme(){document.body.classList.toggle("light");toast("تم تغییر کرد")}
 
 function tab(t){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("on"));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("on"));
-  document.getElementById("p-"+t).classList.add("on");
-  document.getElementById("n-"+t).classList.add("on");
+  $("p-"+t).classList.add("on");$("n-"+t).classList.add("on");
   if(wa&&wa.BackButton){t==="home"?wa.BackButton.hide():wa.BackButton.show()}
   if(t==="ana")ana();
-  if(t==="lnk")document.getElementById("lbox").innerHTML="";
+  if(t==="lnk")$("lbox").innerHTML="";
+}
+
+function reqContact(){
+  haptic();
+  if(wa&&typeof wa.requestContact==="function"){
+    try{
+      wa.requestContact((ok,data)=>{
+        if(ok&&data){
+          const nm=data.first_name||data.phone_number||"مخاطب ایتا";
+          if(!st.members.includes(nm)){st.members.push(nm);save();render();toast("مخاطب اضافه شد: "+nm)}
+        }
+      });
+    }catch(e){toast("دسترسی مخاطب رد شد")}
+  }else{toast("این قابلیت داخل اپلیکیشن ایتا فعال است")}
 }
 
 function addM(){
-  let i=document.getElementById("mname"),n=i.value.trim();
-  if(!n)return;
+  let i=$("mname"),n=i.value.trim();if(!n)return;
   if(st.members.includes(n)){toast("تکراری است");return}
-  st.members.push(n);i.value="";save();render();
+  st.members.push(n);i.value="";save();render();haptic();
 }
 function delM(i){let n=st.members[i];st.members.splice(i,1);st.expenses=st.expenses.filter(e=>e.payer!==n);save();render()}
+
 function renderParts(){
-  let box=document.getElementById("parts");
-  if(document.getElementById("mode").value!=="some"){box.style.display="none";return}
+  let m=$("mode").value,box=$("parts");
+  if(m==="all"){box.style.display="none";return}
   box.style.display="flex";
-  box.innerHTML=st.members.map(m=>`<label class="chip"><input type="checkbox" class="pc" value="${m}" checked style="width:auto"/>${m}</label>`).join("");
+  if(m==="some"){
+    box.innerHTML=st.members.map(n=>`<label class="chip"><input type="checkbox" class="pc" value="${n}" checked style="width:auto"/>${n}</label>`).join("");
+  }else{
+    box.innerHTML=st.members.map(n=>`<label class="chip">${n}: <input type="number" class="pw" data-n="${n}" value="1" min="0" style="width:45px;padding:3px"/></label>`).join("");
+  }
 }
+
 function addE(){
   if(st.members.length<2){toast("حداقل ۲ عضو اضافه کن");return}
-  let p=document.getElementById("payer").value,a=Number(document.getElementById("amt").value);
-  let ti=document.getElementById("title").value.trim()||"هزینه",ca=document.getElementById("cat").value;
+  let p=$("payer").value,a=Number($("amt").value),ti=$("title").value.trim()||"هزینه",ca=$("cat").value,m=$("mode").value;
   if(!p||!a||a<=0){toast("مبلغ را درست وارد کن");return}
-  let parts=[...st.members];
-  if(document.getElementById("mode").value==="some"){
+  let parts=[...st.members],weights=null;
+  if(m==="some"){
     parts=[...document.querySelectorAll(".pc:checked")].map(x=>x.value);
     if(!parts.length){toast("یک نفر را انتخاب کن");return}
+  }else if(m==="weight"){
+    weights={};let sum=0;
+    document.querySelectorAll(".pw").forEach(inp=>{let w=Number(inp.value)||0;if(w>0){weights[inp.dataset.n]=w;sum+=w}});
+    if(sum<=0){toast("وزن معتبر وارد کن");return}
+    parts=Object.keys(weights);
   }
-  st.expenses.push({payer:p,amount:a,title:ti,category:ca,participants:parts});
-  document.getElementById("amt").value="";document.getElementById("title").value="";
-  save();render();toast("هزینه ثبت شد");
+  st.expenses.push({payer:p,amount:a,title:ti,category:ca,parts,weights,date:new Intl.DateTimeFormat("fa-IR").format(new Date())});
+  $("amt").value="";$("title").value="";save();render();toast("هزینه ثبت شد");haptic();
 }
 function delE(i){st.expenses.splice(i,1);save();render()}
 
@@ -223,13 +281,43 @@ function calc(){
   if(st.members.length<2||!st.expenses.length)return [];
   let bal={};st.members.forEach(m=>bal[m]=0);
   st.expenses.forEach(e=>{
-    let ps=(e.participants&&e.participants.length)?e.participants:st.members;
-    let sh=e.amount/ps.length;
+    let ps=(e.parts&&e.parts.length)?e.parts:st.members;
     bal[e.payer]+=e.amount;
-    ps.forEach(p=>{if(bal[p]!==undefined)bal[p]-=sh});
+    if(e.weights&&Object.keys(e.weights).length){
+      let sum=Object.values(e.weights).reduce((a,b)=>a+b,0);
+      ps.forEach(p=>{if(bal[p]!==undefined)bal[p]-=e.amount*(e.weights[p]/sum)});
+    }else{
+      let sh=e.amount/ps.length;
+      ps.forEach(p=>{if(bal[p]!==undefined)bal[p]-=sh});
+    }
   });
-  let deb=Object.entries(bal).filter(([,b])=>b<-1).map(([name,balance])=>({name,balance:Math.round(balance)}));
-  let cre=Object.entries(bal).filter(([,b])=>b>1).map(([name,balance])=>({name,balance:Math.round(balance)}));
+  let net=Object.entries(bal).map(([n,b])=>({n,b:Math.round(b)})).filter(x=>Math.abs(x.b)>1);
+  if(!net.length)return [];
+  if(net.length<=10){
+    let best=null;
+    function dfs(arr,acc){
+      if(best&&acc.length>=best.length)return;
+      let idx=arr.findIndex(x=>x.b!==0);
+      if(idx===-1){best=[...acc];return}
+      let first=arr[idx];
+      for(let i=0;i<arr.length;i++){
+        if(i===idx)continue;
+        if((first.b>0&&arr[i].b<0)||(first.b<0&&arr[i].b>0)){
+          let amt=Math.min(Math.abs(first.b),Math.abs(arr[i].b));
+          let copy=arr.map(x=>({...x}));
+          let from=first.b<0?first.n:arr[i].n;
+          let to=first.b<0?arr[i].n:first.n;
+          copy[idx].b+=first.b>0?-amt:amt;
+          copy[i].b+=arr[i].b>0?-amt:amt;
+          dfs(copy,[...acc,{from,to,amount:amt}]);
+        }
+      }
+    }
+    dfs(net,[]);
+    if(best)return best;
+  }
+  let deb=net.filter(x=>x.b<0).map(x=>({name:x.n,balance:x.b}));
+  let cre=net.filter(x=>x.b>0).map(x=>({name:x.n,balance:x.b}));
   let out=[],i=0,j=0;
   while(i<deb.length&&j<cre.length){
     let owe=-deb[i].balance,rec=cre[j].balance,pay=Math.min(owe,rec);
@@ -242,93 +330,41 @@ function calc(){
 }
 
 function render(){
-  document.getElementById("gname").value=st.gname;
-  document.getElementById("mlist").innerHTML=st.members.length
-    ?st.members.map((m,i)=>`<div class="chip">${m}<b onclick="delM(${i})">×</b></div>`).join("")
-    :`<div class="empty">هنوز عضوی نیست</div>`;
-  document.getElementById("payer").innerHTML=st.members.map(m=>`<option value="${m}">پرداخت‌کننده: ${m}</option>`).join("");
+  $("gname").value=st.gname;$("budget").value=st.budget||"";
+  let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
+  if(st.budget>0){
+    let pct=Math.min(100,Math.round(tot/st.budget*100)),over=tot>st.budget;
+    $("budBox").innerHTML=`<div class="bar"><div><span>مصرف بودجه (${pct}%)</span><span>${tot.toLocaleString()} / ${st.budget.toLocaleString()} ت</span></div><div class="trk"><div class="fil" style="width:${pct}%;background:${over?'var(--red)':'linear-gradient(90deg,#ff7a00,#22c55e)'}"></div></div></div>${over?'<div style="color:var(--red);font-size:.78rem">⚠️ از سقف بودجه عبور کردید!</div>':''}`;
+  }else $("budBox").innerHTML="";
+
+  $("mlist").innerHTML=st.members.length?st.members.map((m,i)=>`<div class="chip">${m}<b onclick="delM(${i})">×</b></div>`).join(""):`<div class="empty">هنوز عضوی نیست</div>`;
+  $("payer").innerHTML=st.members.map(m=>`<option value="${m}">پرداخت‌کننده: ${m}</option>`).join("");
   renderParts();
-  document.getElementById("elist").innerHTML=st.expenses.length
-    ?st.expenses.map((e,i)=>`<div class="item"><div><b>${e.payer}</b> بابت ${e.title} <small style="color:var(--muted)">(${e.category||'سایر'})</small> <span onclick="delE(${i})" style="color:var(--red);cursor:pointer">[حذف]</span></div><div class="amt">${e.amount.toLocaleString()} تومان</div></div>`).join("")
-    :`<div class="empty">هنوز هزینه‌ای نیست</div>`;
+
+  let q=($("q").value||"").trim();
+  let list=st.expenses.map((e,i)=>({e,i})).filter(({e})=>!q||e.title.includes(q)||e.category.includes(q)||e.payer.includes(q));
+  $("ecount").textContent=`(${st.expenses.length})`;
+  $("elist").innerHTML=list.length
+    ?list.map(({e,i})=>`<div class="item"><div><b>${e.payer}</b> بابت ${e.title} <small style="color:var(--muted)">(${e.category||'سایر'} - ${e.date||''})</small> <span onclick="delE(${i})" style="color:var(--red);cursor:pointer">[حذف]</span></div><div class="amt">${e.amount.toLocaleString()} ت</div></div>`).join("")
+    :`<div class="empty">هزینه‌ای یافت نشد</div>`;
+
   let tr=calc();
-  document.getElementById("slist").innerHTML=tr.length
-    ?tr.map(t=>`<div class="stl"><span><b>${t.from}</b> باید به <b>${t.to}</b> بدهد</span><span class="amt">${t.amount.toLocaleString()} تومان</span></div>`).join("")
-    :`<div class="empty">پس از ثبت هزینه، تسویه اینجا می‌آید</div>`;
+  $("slist").innerHTML=tr.length
+    ?tr.map((t,idx)=>`<div class="stl ${st.done.includes(idx)?'done':''}" onclick="markDone(${idx})"><span><b>${t.from}</b> باید به <b>${t.to}</b> بدهد</span><span class="amt">${t.amount.toLocaleString()} ت</span></div>`).join("")
+    :`<div class="empty">تسویه‌ای نیست (یا همه حساب‌ها صاف است ✅)</div>`;
+}
+
+function markDone(idx){
+  if(st.done.includes(idx))st.done=st.done.filter(x=>x!==idx);
+  else{st.done.push(idx);haptic();celebrate()}
+  save();render();
 }
 
 function ana(){
   let tot=st.expenses.reduce((s,e)=>s+e.amount,0),cnt=st.expenses.length;
   let avg=st.members.length?Math.round(tot/st.members.length):0;
   let mx=st.expenses.reduce((m,e)=>Math.max(m,e.amount),0);
-  document.getElementById("s1").textContent=tot.toLocaleString()+" ت";
-  document.getElementById("s2").textContent=avg.toLocaleString()+" ت";
-  document.getElementById("s3").textContent=cnt;
-  document.getElementById("s4").textContent=mx.toLocaleString()+" ت";
-  let pm={};st.members.forEach(m=>pm[m]=0);
-  st.expenses.forEach(e=>{if(pm[e.payer]!==undefined)pm[e.payer]+=e.amount});
-  let mp=Math.max(...Object.values(pm),1);
-  document.getElementById("c1").innerHTML=st.members.length?Object.entries(pm).map(([n,v])=>`<div class="bar"><div><span>${n}</span><span>${v.toLocaleString()} ت</span></div><div class="trk"><div class="fil" style="width:${Math.round(v/mp*100)}%"></div></div></div>`).join(""):`<div class="empty">عضوی نیست</div>`;
-  let bc={};st.expenses.forEach(e=>{let c=e.category||"سایر";bc[c]=(bc[c]||0)+e.amount});
-  let mc=Math.max(...Object.values(bc),1);
-  document.getElementById("c2").innerHTML=Object.keys(bc).length?Object.entries(bc).map(([c,v])=>`<div class="bar"><div><span>${c}</span><span>${v.toLocaleString()} ت</span></div><div class="trk"><div class="fil" style="width:${Math.round(v/mc*100)}%"></div></div></div>`).join(""):`<div class="empty">هزینه‌ای نیست</div>`;
-}
-
-function copyRes(){
-  let tr=calc(),tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  let txt=`📊 گزارش تراز (${st.gname})\nمجموع: ${tot.toLocaleString()} تومان\n\n`;
-  tr.forEach(t=>txt+=`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان\n`);
-  navigator.clipboard&&navigator.clipboard.writeText(txt);
-  toast("گزارش کپی شد!");
-}
-
-function speak(){
-  let tr=calc();if(!tr.length){toast("تسویه‌ای نیست");return}
-  if(!("speechSynthesis" in window)){toast("صدا پشتیبانی نمی‌شود");return}
-  let s="گزارش تسویه: ";tr.forEach(t=>s+=`${t.from} باید به ${t.to} ${t.amount} تومان بدهد. `);
-  let u=new SpeechSynthesisUtterance(s);u.lang="fa-IR";speechSynthesis.cancel();speechSynthesis.speak(u);toast("در حال خواندن...");
-}
-
-function makeLink(){
-  let enc=btoa(unescape(encodeURIComponent(JSON.stringify(st))));
-  let url=location.origin+location.pathname+"?d="+encodeURIComponent(enc);
-  document.getElementById("lbox").innerHTML=`<input id="lu" readonly value="${url}" style="margin-bottom:6px"/><button style="width:100%" onclick="document.getElementById('lu').select();navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('lu').value);toast('لینک کپی شد')">کپی لینک گروه</button>`;
-}
-
-function receipt(){
-  let c=document.getElementById("cv"),x=c.getContext("2d"),W=c.width,H=c.height;
-  x.fillStyle="#101626";x.fillRect(0,0,W,H);x.fillStyle="#ff7a00";x.fillRect(0,0,W,12);
-  x.fillStyle="#fff";x.font="bold 34px Tahoma";x.textAlign="center";x.fillText("رسید تسویه تراز",W/2,68);
-  x.fillStyle="#9fb0c9";x.font="20px Tahoma";x.fillText(st.gname,W/2,108);
-  let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  x.fillStyle="#ff9a2e";x.font="bold 24px Tahoma";x.fillText("مجموع: "+tot.toLocaleString()+" تومان",W/2,152);
-  x.textAlign="right";x.font="21px Tahoma";let y=210;x.fillStyle="#fff";x.fillText("تسویه بهینه:",W-35,y);y+=45;
-  calc().forEach(t=>{x.fillStyle="#7cf5ff";x.fillText(`${t.from} ➔ ${t.to}`,W-35,y);x.fillStyle="#ffbe55";x.fillText(`${t.amount.toLocaleString()} تومان`,W-35,y+28);y+=68});
-  let a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="taraz-receipt.png";a.click();toast("رسید دانلود شد!");
-}
-
-function demo(){
-  st={gname:"سفر شمال",members:["آرمین","سارا","علی","مریم"],expenses:[
-    {payer:"آرمین",amount:400000,title:"بنزین",category:"سفر",participants:["آرمین","سارا","علی","مریم"]},
-    {payer:"سارا",amount:850000,title:"شام",category:"غذا",participants:["آرمین","سارا","علی","مریم"]},
-    {payer:"علی",amount:600000,title:"ویلا",category:"اقامت",participants:["آرمین","سارا","علی","مریم"]},
-    {payer:"مریم",amount:150000,title:"تفریح",category:"تفریح",participants:["آرمین","مریم"]}
-  ]};
-  save();render();toast("نمونه سفر بارگذاری شد!");
-}
-
-function reset(){if(!confirm("همه پاک شود؟"))return;st={gname:"گروه بدون نام",members:[],expenses:[]};save();render();toast("پاک شد")}
-
-function pay(){
-  if(document.getElementById("code").value.trim().toUpperCase()!=="EITAA100"){toast("کد داوران: EITAA100");return}
-  let u="https://pay.example.com/invoice/EITAA100?discount=100";
-  if(window.Eitaa&&window.Eitaa.WebApp&&window.Eitaa.WebApp.openLink)window.Eitaa.WebApp.openLink(u);
-  else toast("کد ۱۰۰٪ تایید شد (openLink)");
-}
-
-load();
-if(ename&&!st.members.length){st.members.push(ename);save()}
-render();
-</script>
-</body>
-</html>
+  $("s1").textContent=tot.toLocaleString()+" ت";$("s2").textContent=avg.toLocaleString()+" ت";
+  $("s3").textContent=cnt;$("s4").textContent=mx.toLocaleString()+" ت";
+  $("budAna").innerHTML=st.budget>0?`<div class="bar"><div><span>بودجه گروه</span><span>${tot.toLocaleString()} از ${st.budget.toLocaleString()} ت</span></div><div class="trk"><div class="fil" style="width:${Math.min(100,Math.round(tot/st.budget*100))}%"></div></div></div>`:"";
+  let pm={};st.member
