@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<title>تراز ۳.۸ | هاب مالی هوشمند</title>
+<title>تراز ۳.۹ | هاب مالی هوشمند</title>
 <style>
 :root{--bg:#0f1217;--c:#1a1f27;--c2:#232a35;--t:#f1f5f9;--m:#94a3b8;--a:#ff7a00;--b:#2a85ff;--g:#22c55e;--r:#ef4444;--bd:#2d3542}
 body.light{--bg:#f4f6f9;--c:#fff;--c2:#eef2f7;--t:#1e293b;--m:#64748b;--bd:#dde4ee}
@@ -16,6 +16,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 h1{font-size:.9rem;margin:0;color:var(--a)}
 .tbtn{background:var(--c2);border:1px solid var(--bd);color:var(--t);padding:4px 8px;border-radius:8px;font-size:.72rem}
 .ub{font-size:.73rem;color:var(--g);background:rgba(34,197,94,.12);padding:5px;border-radius:8px;margin-bottom:8px;text-align:center;border:1px solid rgba(34,197,94,.25)}
+.idbar{font-size:.76rem;background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:7px 9px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .c{background:var(--c);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
 h2{font-size:.8rem;margin:0 0 6px;color:var(--m);display:flex;justify-content:space-between;align-items:center}
 .r{display:flex;gap:5px;margin-bottom:5px}.r>*{flex:1}
@@ -77,12 +78,13 @@ button.b{background:var(--b)}button.g{background:var(--g)}button.d{background:rg
       <line x1="13" y1="34" x2="51" y2="15" stroke="#fff" stroke-width="2.5"/>
       <circle cx="32" cy="24" r="4" fill="#0b1020" stroke="#fff" stroke-width="1.8"/>
     </svg>
-    <h1>تراز ۳.۸ | هاب مالی هوشمند</h1>
+    <h1>تراز ۳.۹ | هاب مالی هوشمند</h1>
   </div>
   <button class="tbtn" onclick="document.body.classList.toggle('light')">🌓 تم</button>
 </header>
 
 <div id="ub" class="ub">در حال راه‌اندازی...</div>
+<div class="idbar"><span id="idbar">هویت شما انتخاب نشده</span></div>
 
 <div id="p-home" class="p on">
   <div class="c">
@@ -95,11 +97,11 @@ button.b{background:var(--b)}button.g{background:var(--g)}button.d{background:rg
   </div>
 
   <div class="c">
-    <h2><span>💳 کارت، درگاه و هویت اعضا</span><button class="s" style="padding:3px 7px" onclick="tglCards()">تنظیم اعضا</button></h2>
+    <h2><span>💳 کارت و درگاه طلبکار</span><button class="s" style="padding:3px 7px" onclick="tglCards()">تنظیم اعضا</button></h2>
     <input id="gcard" placeholder="شماره کارت پیش‌فرض طلبکار" oninput="st.card=this.value.trim();sv()"/>
     <input id="glink" placeholder="لینک درگاه پرداخت پیش‌فرض (اختیاری)" oninput="st.plink=this.value.trim();sv()" style="margin-top:5px"/>
     <div id="cardsBox" style="display:none;margin-top:6px"></div>
-    <div class="note">🔒 پین و شناسه ایتای اعضا فقط روی همین گوشی ذخیره می‌شود و در لینک گروهی ارسال نمی‌شود.</div>
+    <div class="note">🔒 پین‌ها و شناسه ایتای اعضا فقط روی همین گوشی ذخیره می‌شوند و در لینک گروهی ارسال نمی‌شوند.</div>
   </div>
 
   <div class="c">
@@ -162,13 +164,13 @@ button.b{background:var(--b)}button.g{background:var(--g)}button.d{background:rg
 
 <div id="p-lnk" class="p">
   <button class="back" onclick="go('home')">⬅ بازگشت به تسویه</button>
-  <div class="c"><h2>🔗 لینک همگام‌سازی گروه (بدون پین‌های شخصی)</h2><button style="width:100%" onclick="mkL()">ساخت لینک گروه</button><div id="lb" style="margin-top:5px"></div></div>
+  <div class="c"><h2>🔗 لینک همگام‌سازی گروه (بدون پین‌ها)</h2><button style="width:100%" onclick="mkL()">ساخت لینک گروه</button><div id="lb" style="margin-top:5px"></div></div>
   <div class="c"><h2>🧾 رسید تصویری PNG</h2><button class="g" style="width:100%" onclick="rcp()">دانلود رسید PNG</button><canvas id="cv" width="600" height="680" style="display:none"></canvas></div>
 </div>
 
 <div id="p-abt" class="p">
   <button class="back" onclick="go('home')">⬅ بازگشت به تسویه</button>
-  <div class="c"><h2>ℹ️ درباره تراز ۳.۸</h2><p style="font-size:.8rem;line-height:1.8">هاب مالی گروه‌های ایتا با تسویه واقعی کارت‌به‌کارت/درگاه شخصی طلبکار، اعلام واریز، بررسی و تایید یا رد توسط طلبکار با پین/شناسه ایتا، ارسال تاییدیه، الگوریتم کمترین انتقال، بودجه هوشمند و رسید PNG. پین‌ها فقط روی گوشی خودتان ذخیره می‌شوند و در لینک گروهی قرار نمی‌گیرند.</p></div>
+  <div class="c"><h2>ℹ️ درباره تراز ۳.۹</h2><p style="font-size:.8rem;line-height:1.8">هاب مالی گروه‌های ایتا با تسویه واقعی کارت‌به‌کارت/درگاه شخصی طلبکار، اعلام واریز، تایید یا رد توسط طلبکار، شناسایی هویت از حساب ایتا یا انتخاب هویت روی دستگاه، الگوریتم کمترین انتقال، بودجه هوشمند و رسید PNG.</p></div>
 </div>
 </div>
 
@@ -180,10 +182,10 @@ button.b{background:var(--b)}button.g{background:var(--g)}button.d{background:rg
 </nav>
 
 <script>
-const K="taraz_v38",PK="taraz_priv_v38";
+const K="taraz_v39",PK="taraz_priv_v39";
 let st={gn:"گروه بدون نام",bg:0,card:"",plink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};
-let priv={pins:{},eitaa:{}};
-let ename="",lastTr=[],pendIdx=null,me={username:"",name:""};
+let priv={pins:{},myName:"",eitaa:{}};
+let ename="",lastTr=[],pendIdx=null,me={username:"",name:"",id:""};
 const $=i=>document.getElementById(i);
 const ts=m=>{let t=$("ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2300)};
 const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}try{localStorage.setItem(PK,JSON.stringify(priv))}catch(e){}};
@@ -197,7 +199,7 @@ function ld(){
   }
   try{let r=localStorage.getItem(PK);if(r){let o=JSON.parse(r);if(o)priv=Object.assign(priv,o)}}catch(e){}
   ["cards","links","transfers"].forEach(k=>{if(!st[k])st[k]={}});
-  ["pins","eitaa"].forEach(k=>{if(!priv[k])priv[k]={}});
+  if(!priv.pins)priv.pins={};if(!priv.eitaa)priv.eitaa={};
 }
 
 $("ub").textContent="✅ آماده است (پیش‌نمایش مرورگر)";
@@ -212,16 +214,57 @@ $("ub").textContent="✅ آماده است (پیش‌نمایش مرورگر)";
     if(wa.colorScheme==="light")document.body.classList.add("light");
     const u=(wa.initDataUnsafe&&wa.initDataUnsafe.user)||wa.user;
     if(u){
-      me.username=(u.username||"").replace("@","").toLowerCase();
       me.name=(u.first_name||"").trim();
-      ename=me.name||u.username||"";
+      me.username=(u.username||"").replace("@","").toLowerCase();
+      me.id=u.id||"";
+      ename=me.name||me.username||"";
       if(ename)$("ub").textContent="✅ ورود یکپارچه با ایتا: "+ename;
       else $("ub").textContent="✅ ورود یکپارچه با ایتا فعال است";
+      if(!priv.myName){
+        const m=st.members.find(x=>x===me.name)||st.members.find(x=>(priv.eitaa[x]||"").replace("@","").toLowerCase()===me.username);
+        if(m)priv.myName=m;
+        sv();
+      }
     }
     if(wa.BackButton)wa.BackButton.onClick(()=>{window.history.back()});
+    updIdentity();rn();
   };
   document.head.appendChild(s);
 })();
+
+function updIdentity(){
+  const el=$("idbar");if(!el)return;
+  if(priv.myName){
+    el.innerHTML=`هویت شما روی این دستگاه: <b>${priv.myName}</b>`;
+  }else{
+    el.innerHTML=`هویت شما انتخاب نشده`;
+  }
+}
+
+function openIdentity(target){
+  if(!st.members.length){ts("اول اعضای گروه را اضافه کن");return}
+  const opts=st.members.map(m=>`<option value="${m}" ${target===m?'selected':''}>${m}</option>`).join("");
+  $("mdT").textContent="انتخاب هویت روی این دستگاه";
+  $("mdB").innerHTML=`
+    <div style="margin-bottom:6px">شما کدام عضو گروه هستید؟</div>
+    <select id="idSel" style="margin-bottom:6px">${opts}</select>
+    <div style="font-size:.75rem;color:var(--m);margin-bottom:4px">پین ۴ رقمی (اختیاری — فقط روی گوشی خودت می‌ماند):</div>
+    <input id="idPin" maxlength="4" inputmode="numeric" placeholder="پین ۴ رقمی (اختیاری)"/>
+    <div class="note">🔒 داخل اپلیکیشن ایتا اگر نام حساب ایتایت با نام عضو یکی باشد، خودکار تشخیص داده می‌شود. این پین در لینک گروهی ارسال نمی‌شود.</div>
+  `;
+  $("mdA").innerHTML=`<button class="g" style="width:100%" onclick="saveIdentity()">ذخیره هویت</button>`;
+  $("md").classList.add("on");
+}
+function saveIdentity(){
+  const sel=$("idSel")?$("idSel").value:"";
+  const pin=$("idPin")?$("idPin").value.trim():"";
+  if(!sel){ts("یک عضو انتخاب کن");return}
+  if(pin&&!/^\d{4}$/.test(pin)){ts("پین باید ۴ رقم باشد");return}
+  priv.myName=sel;
+  if(pin)priv.pins[sel]=pin;
+  sv();$("md").classList.remove("on");updIdentity();rn();
+  ts("هویت شما ثبت شد: "+sel);
+}
 
 function go(tab){
   const ok=["home","ana","lnk","abt"];if(!ok.includes(tab))tab="home";
@@ -237,7 +280,7 @@ function route(){const h=(location.hash||"#/").replace("#/","").replace("#","");
 window.addEventListener("hashchange",route);window.addEventListener("popstate",route);
 
 function addM(){let v=$("mn").value.trim();if(!v||st.members.includes(v))return;st.members.push(v);$("mn").value="";sv();rn()}
-function delM(i){let n=st.members[i];st.members.splice(i,1);st.expenses=st.expenses.filter(e=>e.payer!==n);delete st.cards[n];delete st.links[n];delete priv.eitaa[n];delete priv.pins[n];sv();rn()}
+function delM(i){let n=st.members[i];st.members.splice(i,1);st.expenses=st.expenses.filter(e=>e.payer!==n);delete st.cards[n];delete st.links[n];delete priv.eitaa[n];delete priv.pins[n];if(priv.myName===n)priv.myName="";sv();rn()}
 function setVal(map,i,v,store){let n=st.members[i];if(!n)return;if(store==="priv")priv[map][n]=v.trim();else st[map][n]=v.trim();sv()}
 function tglCards(){
   let b=$("cardsBox");
@@ -248,18 +291,12 @@ function tglCards(){
         <div style="font-size:.75rem;color:var(--m);margin-bottom:3px">${m}</div>
         <input value="${st.cards[m]||''}" placeholder="کارت ${m} (در لینک گروهی می‌رود)" oninput="setVal('cards',${i},this.value)" style="margin-bottom:4px"/>
         <input value="${st.links[m]||''}" placeholder="لینک درگاه ${m} (در لینک می‌رود)" oninput="setVal('links',${i},this.value)" style="margin-bottom:4px"/>
-        <input value="${priv.eitaa[m]||''}" placeholder="نام کاربری/نام ایتای ${m} (فقط روی گوشی خودت)" oninput="setVal('eitaa',${i},this.value,'priv')" style="margin-bottom:4px"/>
-        <input value="${priv.pins[m]||''}" placeholder="پین تایید ۴ رقمی ${m} (فقط روی گوشی خودت)" maxlength="4" inputmode="numeric" oninput="setVal('pins',${i},this.value,'priv')"/>
+        <input value="${priv.eitaa[m]||''}" placeholder="نام کاربری ایتای ${m} (فقط روی گوشی خودت)" oninput="setVal('eitaa',${i},this.value,'priv')"/>
       </div>`).join(""):`<div class="e">اول عضو اضافه کن</div>`;
   }else b.style.display="none";
 }
 const cardOf=n=>st.cards[n]||st.card||"";
 const linkOf=n=>st.links[n]||st.plink||"";
-const canConfirm=n=>{
-  if(me.username && (priv.eitaa[n]||"").replace("@","").toLowerCase()===me.username)return true;
-  if(me.name && me.name===n)return true;
-  return false;
-};
 
 function rP(){
   let b=$("pt");if($("md0").value==="all"){b.style.display="none";return}
@@ -305,7 +342,7 @@ function rn(){
   $("sl").innerHTML=tr.length?tr.map((t,i)=>{
     let k=keyOf(t),inf=(st.transfers[k])||{},card=cardOf(t.to),lnk=linkOf(t.to),stH="",ac="",cls="";
     if(inf.status==="done"){
-      stH=`<div><span class="ok-b">✅ تایید شده توسط ${t.to}${inf.manual?' (دستی)':''} — ${inf.date||''}</span></div>`;
+      stH=`<div><span class="ok-b">✅ تایید شده توسط ${t.to} — ${inf.date||''}</span></div>`;
       ac=`<div class="g2" style="margin-top:5px">
         <button class="g" style="padding:6px;font-size:.73rem" onclick="sendReceipt(${i})">📤 ارسال تاییدیه به ${t.from}</button>
         <button class="s" style="padding:6px;font-size:.73rem" onclick="undo(${i})">بازنشانی</button>
@@ -313,7 +350,7 @@ function rn(){
     }else if(inf.status==="pending"){
       stH=`<div><span class="pend-b">⏳ اعلام واریز — منتظر بررسی حساب توسط ${t.to} (کد پیگیری: ${inf.ref||'-'})</span></div>`;
       ac=`<div class="g2" style="margin-top:5px">
-                <button class="g" style="padding:6px;font-size:.73rem" onclick="askConfirm(${i})">تایید دریافت توسط ${t.to} ✅</button>
+        <button class="g" style="padding:6px;font-size:.73rem" onclick="askConfirm(${i})">تایید دریافت توسط ${t.to} ✅</button>
         <button class="d" style="padding:6px;font-size:.73rem" onclick="rejectPay(${i})">❌ رد واریز</button>
       </div>
       <div class="g2" style="margin-top:5px">
@@ -338,6 +375,7 @@ function rn(){
     return `<div class="stv ${cls}"><div class="stv-head"><span><b>${t.from}</b> ➔ <b>${t.to}</b></span><b style="color:var(--a)">${t.amount.toLocaleString()} ت</b></div><div class="stv-card">کارت ${t.to}: ${card?`<b>${card}</b>`:'<span style="color:var(--r)">ثبت نشده</span>'}${lnk?' ✅ درگاه دارد':''}</div>${stH}${ac}</div>`;
   }).join(""):`<div class="e">تسویه‌ای نیست ✅</div>`;
   $("codeStatus").innerHTML=st.codeOk?`<div class="ok-b">✅ کد EITAA100 معتبر (آزمایشی: ۰ تومان — بدون تراکنش بانکی)</div>`:"";
+  updIdentity();
 }
 
 function openGw(i){
@@ -365,35 +403,31 @@ function subPay(){
   sv();$("md").classList.remove("on");rn();ts("اعلام واریز ثبت شد؛ حالا یادآوری برای "+t.to+" بفرست");
 }
 
+function checkPin(name){
+  const pin=(priv.pins[name]||"").trim();
+  if(!pin)return true;
+  const e=prompt(`پین ۴ رقمی ${name} را وارد کنید:`);
+  if(e===pin)return true;
+  ts("پین اشتباه است");return false;
+}
 function askConfirm(i){
   let t=lastTr[i];if(!t)return;
-  if(canConfirm(t.to)){conf(i,false);return}
-  let pin=(priv.pins[t.to]||"").trim();
-  if(pin){
-    let e=prompt(`برای «تایید دریافت» توسط ${t.to}، پین ۴ رقمی ایشان را وارد کنید:`);
-    if(e===pin){conf(i,false)}else{ts("پین اشتباه است")}
-    return;
+  if(priv.myName!==t.to){
+    ts(`فقط ${t.to} می‌تواند تایید کند. ابتدا هویت خود را انتخاب کنید.`);
+    openIdentity(t.to);return;
   }
-  if(confirm(`هویت شما با «${t.to}» تطابق ندارد و پینی برای ایشان ثبت نشده.\nاگر خودتان ${t.to} هستید:\n• برنامه را داخل ایتا با حساب خودتان باز کنید، یا\n• در «تنظیم اعضا» پین ۴ رقمی برای خودتان ثبت کنید.\n\nادامه به‌عنوان «تایید دستی» (مسئولیت با خودتان)؟`)){
-    conf(i,true);
-  }
-}
-function conf(i,manual){
-  let t=lastTr[i];if(!t)return;
-  st.transfers[keyOf(t)]=Object.assign({},st.transfers[keyOf(t)],{status:"done",date:new Date().toLocaleDateString("fa-IR"),manual:!!manual});
-  sv();rn();ts(manual?"تایید دستی ثبت شد":"دریافت توسط "+t.to+" تایید شد ✅");
+  if(!checkPin(t.to))return;
+  let k=keyOf(t);
+  st.transfers[k]=Object.assign({},st.transfers[k],{status:"done",date:new Date().toLocaleDateString("fa-IR")});
+  sv();rn();ts("دریافت توسط "+t.to+" تایید شد ✅");
 }
 function rejectPay(i){
   let t=lastTr[i];if(!t)return;
-  if(!canConfirm(t.to)){
-    let pin=(priv.pins[t.to]||"").trim();
-    if(pin){
-      let e=prompt(`برای «رد واریز» توسط ${t.to}، پین ۴ رقمی ایشان را وارد کنید:`);
-      if(e!==pin){ts("پین اشتباه است");return}
-    }else{
-      if(!confirm(`هویت شما با «${t.to}» تطابق ندارد و پینی برای ایشان ثبت نشده.\nادامه به‌عنوان «رد دستی»؟`))return;
-    }
+  if(priv.myName!==t.to){
+    ts(`فقط ${t.to} می‌تواند رد کند. ابتدا هویت خود را انتخاب کنید.`);
+    openIdentity(t.to);return;
   }
+  if(!checkPin(t.to))return;
   let reason=prompt("دلیل رد واریز (مثلاً: مبلغ به حساب نرسیده):","مبلغ به حساب نرسیده");
   if(reason===null)return;
   st.transfers[keyOf(t)]={status:"rejected",reason:reason.trim()||"مبلغ به حساب نرسیده",date:new Date().toLocaleDateString("fa-IR")};
@@ -413,7 +447,7 @@ function remind(i){
   let t=lastTr[i];if(!t)return;
   let inf=st.transfers[keyOf(t)]||{};
   let link=location.origin+location.pathname+"?d="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(st)))));
-  let msg=`سلام ${t.to} عزیز 🌸\n${t.from} مبلغ ${t.amount.toLocaleString()} تومان را بابت تسویه تراز «اعلام واریز» کرده است.\nکد پیگیری: ${inf.ref||'-'}\nلطفاً پس از بررسی حساب بانکی خود، در برنامک تراز دکمه «تایید دریافت» را بزنید یا در صورت نرسیدن وجه «رد واریز» را بزنید.\n${link}`;
+  let msg=`سلام ${t.to} عزیز 🌸\n${t.from} مبلغ ${t.amount.toLocaleString()} تومان را بابت تسویه تراز «اعلام واریز» کرده است.\nکد پیگیری: ${inf.ref||'-'}\nلطفاً پس از بررسی حساب بانکی خود، در برنامک تراز دکمه «تایید دریافت» را بزنید یا در صورت نرسیدن وجه «رد واریز» را بزنید.\nبرای تایید در برنامک: ابتدا روی «من کی‌ام؟» بزن و نام خودت را انتخاب کن، سپس تایید دریافت را بزن.\n${link}`;
   if(navigator.share){navigator.share({title:"یادآوری تراز",text:msg}).catch(()=>{})}
   else{navigator.clipboard&&navigator.clipboard.writeText(msg);ts("پیام کپی شد؛ برای "+t.to+" بفرست")}
 }
@@ -460,13 +494,12 @@ function demo(){
       {payer:"مریم",amount:850000,title:"شام رستوران",category:"غذا",parts:["سارا","مریم","نگار","الهام"]},
       {payer:"نگار",amount:600000,title:"اجاره ویلا",category:"اقامت",parts:["سارا","مریم","نگار","الهام"]}
     ]};
-  priv={pins:{"سارا":"1111","مریم":"2222","نگار":"3333","الهام":"4444"},
-        eitaa:{"سارا":"sara","مریم":"maryam","نگار":"negar","الهام":"elham"}};
-  sv();rn();ts("نمونه سفر بارگذاری شد");
+  priv.pins={};
+  sv();rn();ts("نمونه سفر بارگذاری شد. حالا روی «هویت شما انتخاب نشده» بزن و نام خودت را انتخاب کن.");
 }
-function rst(){if(confirm("همه اطلاعات گروه و پین‌های این گوشی پاک شود؟")){
+function rst(){if(confirm("همه اطلاعات گروه و هویت این گوشی پاک شود؟")){
   st={gn:"گروه بدون نام",bg:0,card:"",plink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};
-  priv={pins:{},eitaa:{}};sv();rn();ts("پاک شد")
+  priv={pins:{},myName:"",eitaa:{}};sv();rn();ts("پاک شد")
 }}
 
 function chkCode(){
@@ -494,6 +527,4 @@ rn();
 route();
 </script>
 </body>
-</html>  
-  
-  
+</html>
