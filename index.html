@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
 <meta name="theme-color" content="#ff7a00"/>
-<title>تراز ۳.۳ | هاب مالی هوشمند گروهی</title>
+<title>تراز ۳.۴ | هاب مالی هوشمند گروهی</title>
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <style>
 :root{--bg:#0f1217;--c:#1a1f27;--c2:#232a35;--t:#f1f5f9;--m:#94a3b8;--a:#ff7a00;--b:#2a85ff;--g:#22c55e;--r:#ef4444;--bd:#2d3542}
@@ -87,7 +87,7 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
       <circle cx="32" cy="24" r="4" fill="#0b1020" stroke="#fff" stroke-width="1.8"/>
       <circle cx="32" cy="24" r="1.5" fill="#ff8a00"/>
     </svg>
-    <h1>تراز ۳.۳ | هاب مالی هوشمند</h1>
+    <h1>تراز ۳.۴ | هاب مالی هوشمند</h1>
   </div>
   <div><button class="tbtn" onclick="toggleTheme()">🌓 تم</button></div>
 </header>
@@ -106,8 +106,9 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
   </div>
 
   <div class="c">
-    <h2><span>💳 کارت دریافت‌کننده</span><button class="s" style="padding:3px 7px" onclick="toggleCards()">کارت اعضا</button></h2>
+    <h2><span>💳 کارت و درگاه دریافت‌کننده</span><button class="s" style="padding:3px 7px" onclick="toggleCards()">تنظیمات اعضا</button></h2>
     <input id="gcard" placeholder="شماره کارت / شبا پیش‌فرض دریافت‌کننده" oninput="st.card=this.value.trim();sv()"/>
+    <input id="gplink" placeholder="لینک درگاه پرداخت پیش‌فرض (اختیاری)" oninput="st.payLink=this.value.trim();sv()" style="margin-top:5px"/>
     <div id="cardsBox" style="display:none;margin-top:6px"></div>
   </div>
 
@@ -144,7 +145,7 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
   </div>
 
   <div class="c">
-    <h2>۴. تسویه واقعی (کارت‌به‌کارت + تایید دریافت)</h2>
+    <h2>۴. تسویه واقعی (کارت‌به‌کارت + درگاه شخصی طلبکار)</h2>
     <div id="sl"></div>
     <div class="g2">
       <button onclick="cp()">کپی گزارش گروه</button>
@@ -156,7 +157,7 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
       <button class="d" onclick="rst()">🗑️ پاک</button>
     </div>
     <div class="note">
-      💡 روند واقعی: بدهکار مبلغ را به کارت مقصد واریز می‌کند، «اعلام واریز» را با شماره پیگیری ثبت می‌کند و پس از دیدن پول، دریافت‌کننده «تایید دریافت» را می‌زند.
+      💡 هر عضو می‌تواند کارت و لینک درگاه شخصی خودش را در «تنظیمات اعضا» ثبت کند. پول مستقیم به حساب خود طلبکار می‌رود و برنامه فقط وضعیت را ثبت و تایید می‌کند.
     </div>
   </div>
 
@@ -214,9 +215,9 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
 <div id="page-about" class="p">
   <button class="back-btn" onclick="go('home')">⬅ بازگشت به صفحه تسویه</button>
   <div class="c">
-    <h2>ℹ️ درباره تراز ۳.۳</h2>
+    <h2>ℹ️ درباره تراز ۳.۴</h2>
     <p style="font-size:.82rem;line-height:1.8">
-      هاب مالی هوشمند گروه‌های ایتا با تسویه واقعی کارت‌به‌کارت و تایید دریافت‌کننده، الگوریتم کمترین تعداد انتقال، بودجه هوشمند، تحلیل گرافیکی، لینک همگام‌سازی گروهی و رسید تصویری.
+      هاب مالی هوشمند گروه‌های ایتا با تسویه واقعی کارت‌به‌کارت و درگاه شخصی طلبکار، تایید دریافت‌کننده، الگوریتم کمترین تعداد انتقال، بودجه هوشمند، تحلیل گرافیکی، لینک همگام‌سازی گروهی و رسید تصویری.
       دارای ورود یکپارچه با ایتا، مدیریت دکمه بازگشت در صفحات داخلی، و بخش فاکتور آزمایشی داوران با کد EITAA100.
     </p>
   </div>
@@ -231,8 +232,8 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
 </nav>
 
 <script>
-const KEY="taraz_v33";
-let st={gn:"گروه بدون نام",bg:0,card:"",cards:{},members:[],expenses:[],transfers:{},codeOk:false};
+const KEY="taraz_v34";
+let st={gn:"گروه بدون نام",bg:0,card:"",payLink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};
 let ename="",lastTr=[],pendingIdx=null;
 const $=i=>document.getElementById(i);
 const ts=m=>{let t=$("ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2300)};
@@ -252,6 +253,7 @@ function loadState(){
     if(r){let o=JSON.parse(r);if(o&&Array.isArray(o.members))st=Object.assign(st,o)}
   }catch(e){}
   if(!st.cards)st.cards={};
+  if(!st.links)st.links={};
   if(!st.transfers)st.transfers={};
 }
 
@@ -311,21 +313,20 @@ function dM(i){
   st.members.splice(i,1);
   st.expenses=st.expenses.filter(e=>e.payer!==n);
   if(st.cards)delete st.cards[n];
+  if(st.links)delete st.links[n];
   sv();rn();
 }
-function setCard(i,val){
-  let n=st.members[i];if(!n)return;
-  if(!st.cards)st.cards={};
-  st.cards[n]=val.trim();sv();
-}
+function setCard(i,val){let n=st.members[i];if(!n)return;if(!st.cards)st.cards={};st.cards[n]=val.trim();sv()}
+function setLink(i,val){let n=st.members[i];if(!n)return;if(!st.links)st.links={};st.links[n]=val.trim();sv()}
 function toggleCards(){
   let b=$("cardsBox");
   if(b.style.display==="none"){
     b.style.display="block";
     b.innerHTML=st.members.length?st.members.map((m,i)=>`
-      <div class="r">
-        <span style="flex:0 0 72px;font-size:.75rem;color:var(--m);padding-top:6px">${m}</span>
-        <input value="${(st.cards&&st.cards[m])||''}" placeholder="کارت ${m} (اختیاری)" oninput="setCard(${i},this.value)"/>
+      <div style="margin-bottom:7px;padding-bottom:6px;border-bottom:1px dashed var(--bd)">
+        <div style="font-size:.75rem;color:var(--m);margin-bottom:3px">${m}</div>
+        <input value="${(st.cards&&st.cards[m])||''}" placeholder="کارت ${m} (اختیاری)" oninput="setCard(${i},this.value)" style="margin-bottom:4px"/>
+        <input value="${(st.links&&st.links[m])||''}" placeholder="لینک درگاه پرداخت ${m} (اختیاری)" oninput="setLink(${i},this.value)"/>
       </div>
     `).join(""):`<div class="e">اول عضو اضافه کنید</div>`;
   }else{
@@ -333,6 +334,7 @@ function toggleCards(){
   }
 }
 function getCard(name){return (st.cards&&st.cards[name])||st.card||""}
+function getLink(name){return (st.links&&st.links[name])||st.payLink||""}
 
 function rP(){
   let b=$("pt");
@@ -380,7 +382,7 @@ function calc(){
 function trKey(t){return t.from+"|"+t.to+"|"+t.amount}
 
 function rn(){
-  $("gn").value=st.gn;$("bg").value=st.bg||"";$("gcard").value=st.card||"";
+  $("gn").value=st.gn;$("bg").value=st.bg||"";$("gcard").value=st.card||"";$("gplink").value=st.payLink||"";
   let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
   $("bdb").innerHTML=st.bg>0?`<div class="br"><div><span>مصرف بودجه (${Math.min(100,Math.round(tot/st.bg*100))}%)</span><span>${tot.toLocaleString()}/${st.bg.toLocaleString()} ت</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,Math.round(tot/st.bg*100))}%;background:${tot>st.bg?'var(--r)':'linear-gradient(90deg,#ff7a00,#22c55e)'}"></div></div></div>`:"";
   $("ml").innerHTML=st.members.length?st.members.map((m,i)=>`<span>${m}<b onclick="dM(${i})">×</b></span>`).join(""):`<div class="e">عضوی اضافه نشده</div>`;
@@ -393,7 +395,7 @@ function rn(){
 
   let tr=calc();lastTr=tr;
   $("sl").innerHTML=tr.length?tr.map((t,i)=>{
-    let key=trKey(t),info=(st.transfers&&st.transfers[key])||{},card=getCard(t.to);
+    let key=trKey(t),info=(st.transfers&&st.transfers[key])||{},card=getCard(t.to),link=getLink(t.to);
     let statusHtml="",actionHtml="";
     if(info.status==="done"){
       statusHtml=`<div><span class="ok-b">✅ تسویه‌شده و تایید دریافت (${info.date||''})</span></div>`;
@@ -402,11 +404,12 @@ function rn(){
       statusHtml=`<div><span class="pend-b">⏳ در انتظار تایید دریافت‌کننده — کد پیگیری: ${info.ref||'-'} (${info.date||''})</span></div>`;
       actionHtml=`<div class="g2" style="margin-top:5px"><button class="g" style="padding:6px;font-size:.75rem" onclick="confirmPay(${i})">تایید دریافت وجه ✅</button><button class="s" style="padding:6px;font-size:.75rem" onclick="undoPay(${i})">انصراف</button></div>`;
     }else{
-      actionHtml=`<div class="g2" style="margin-top:5px"><button class="b" style="padding:6px;font-size:.75rem" onclick="copyPayInfo(${i})">کپی کارت و مبلغ</button><button class="g" style="padding:6px;font-size:.75rem" onclick="openPayModal(${i})">اعلام واریز</button></div>`;
+      let linkBtn=link?`<div style="margin-top:5px"><button class="b" style="width:100%;padding:7px;font-size:.76rem" onclick="openGateway(${i})">💳 پرداخت آنلاین مستقیم به طلبکار (openLink)</button></div>`:"";
+      actionHtml=linkBtn+`<div class="g2" style="margin-top:5px"><button class="b" style="padding:6px;font-size:.75rem" onclick="copyPayInfo(${i})">کپی کارت و مبلغ</button><button class="g" style="padding:6px;font-size:.75rem" onclick="openPayModal(${i})">اعلام واریز</button></div>`;
     }
     return `<div class="stv">
       <div class="stv-head"><span><b>${t.from}</b> باید به <b>${t.to}</b> بدهد</span><b class="amt">${t.amount.toLocaleString()} ت</b></div>
-      <div class="stv-card">کارت مقصد (${t.to}): ${card?`<b>${card}</b>`:'<span style="color:var(--r)">در تنظیمات گروه ثبت نشده</span>'}</div>
+      <div class="stv-card">کارت مقصد (${t.to}): ${card?`<b>${card}</b>`:'<span style="color:var(--r)">ثبت نشده</span>'}${link?'<br/>✅ لینک درگاه پرداخت شخصی ثبت شده':''}</div>
       ${statusHtml}${actionHtml}
     </div>`;
   }).join(""):`<div class="e">تسویه‌ای نیست (یا حساب‌ها صاف است ✅)</div>`;
@@ -418,20 +421,30 @@ function rn(){
   }
 }
 
+function openGateway(i){
+  let t=lastTr[i];if(!t)return;
+  let u=getLink(t.to);
+  if(!u){ts("لینک درگاهی برای این عضو ثبت نشده");return}
+  if(!/^https?:\/\//i.test(u))u="https://"+u;
+  if(wa&&wa.openLink){wa.openLink(u);}
+  else{window.open(u,"_blank");}
+  ts("درگاه پرداخت طلبکار باز شد (مستقیم به حساب خودش)");
+}
+
 function copyPayInfo(i){
   let t=lastTr[i];if(!t)return;
-  let card=getCard(t.to);
-  let txt=`شماره کارت مقصد: ${card||'---'}\nمبلغ: ${t.amount.toLocaleString()} تومان\nبابت تسویه تراز (از ${t.from} به ${t.to})`;
+  let card=getCard(t.to),link=getLink(t.to);
+  let txt=`شماره کارت مقصد: ${card||'---'}\nمبلغ: ${t.amount.toLocaleString()} تومان\nبابت تسویه تراز (از ${t.from} به ${t.to})`+(link?`\nلینک درگاه پرداخت: ${link}`:'');
   navigator.clipboard&&navigator.clipboard.writeText(txt);
-  ts("کارت مقصد و مبلغ کپی شد");
+  ts("اطلاعات پرداخت کپی شد");
 }
 
 function openPayModal(i){
   let t=lastTr[i];if(!t)return;
   pendingIdx=i;
-  let card=getCard(t.to);
-  $("mdTitle").textContent="💳 اعلام واریز کارت‌به‌کارت";
-  $("mdBody").innerHTML=`<b>از:</b> ${t.from}<br/><b>به:</b> ${t.to}<br/><b>مبلغ:</b> ${t.amount.toLocaleString()} تومان<br/><b>کارت مقصد:</b> ${card?`<span style="color:var(--a);font-weight:bold">${card}</span>`:'<span style="color:var(--r)">ثبت نشده</span>'}<br/><br/>پس از واریز واقعی مبلغ به کارت بالا، شماره پیگیری یا ۴ رقم آخر کارت خود را وارد کنید:`;
+  let card=getCard(t.to),link=getLink(t.to);
+  $("mdTitle").textContent="💳 اعلام واریز / پرداخت";
+  $("mdBody").innerHTML=`<b>از:</b> ${t.from}<br/><b>به:</b> ${t.to}<br/><b>مبلغ:</b> ${t.amount.toLocaleString()} تومان<br/><b>کارت مقصد:</b> ${card?`<span style="color:var(--a);font-weight:bold">${card}</span>`:'<span style="color:var(--r)">ثبت نشده</span>'}<br/>${link?`<b>لینک درگاه:</b> <span style="color:var(--b)">ثبت شده</span><br/>`:''}<br/>پس از واریز واقعی (کارت‌به‌کارت یا پرداخت با درگاه طلبکار)، شماره پیگیری یا ۴ رقم آخر کارت را وارد کنید:`;
   $("mdActions").innerHTML=`<input id="refInput" placeholder="شماره پیگیری / ۴ رقم آخر کارت" style="margin-bottom:6px"/><button class="g" style="width:100%" onclick="submitPay()">ثبت اعلام واریز</button>`;
   $("md").classList.add("on");
 }
@@ -482,8 +495,10 @@ function reportText(){
   let tr=calc(),tot=st.expenses.reduce((s,e)=>s+e.amount,0);
   let tx=`📊 گزارش تراز (${st.gn})\nمجموع خرج: ${tot.toLocaleString()} تومان\n\n💸 تسویه بهینه:\n`;
   tr.forEach(t=>{
-    let card=getCard(t.to);
-    tx+=`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان${card?` (کارت: ${card})`:''}\n`;
+    let card=getCard(t.to),link=getLink(t.to);
+    tx+=`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان${card?` (کارت: ${card})`:''}`;
+    if(link)tx+=`\n  لینک پرداخت: ${link}`;
+    tx+="\n";
   });
   tx+=`\nساخته‌شده با برنامک تراز در ایتا`;
   return tx;
@@ -510,13 +525,13 @@ function rcp(){
   x.textAlign="right";x.fillStyle="#fff";x.font="19px Tahoma";let y=170;
   calc().forEach(t=>{x.fillText(`${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان`,W-35,y);y+=38});
   x.fillStyle="#9fb0c9";x.font="16px Tahoma";x.textAlign="center";
-  x.fillText("تسویه واقعی کارت‌به‌کارت با تایید دریافت‌کننده",W/2,H-32);
+  x.fillText("تسویه واقعی کارت‌به‌کارت / درگاه شخصی طلبکار",W/2,H-32);
   let a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="taraz-receipt.png";a.click();
   ts("رسید تصویری دانلود شد!");
 }
 
 function demo(){
-  st={gn:"سفر شمال",bg:2500000,card:"6037-9977-1234-5678",cards:{},members:["آرمین","سارا","علی","مریم"],transfers:{},codeOk:false,expenses:[
+  st={gn:"سفر شمال",bg:2500000,card:"6037-9977-1234-5678",payLink:"",cards:{},links:{},members:["آرمین","سارا","علی","مریم"],transfers:{},codeOk:false,expenses:[
     {payer:"آرمین",amount:400000,title:"بنزین",category:"سفر",parts:["آرمین","سارا","علی","مریم"]},
     {payer:"سارا",amount:850000,title:"شام رستوران",category:"غذا",parts:["آرمین","سارا","علی","مریم"]},
     {payer:"علی",amount:600000,title:"اجاره ویلا",category:"اقامت",parts:["آرمین","سارا","علی","مریم"]}
@@ -526,7 +541,7 @@ function demo(){
 
 function rst(){
   if(!confirm("همه اطلاعات پاک شود؟"))return;
-  st={gn:"گروه بدون نام",bg:0,card:"",cards:{},members:[],expenses:[],transfers:{},codeOk:false};
+  st={gn:"گروه بدون نام",bg:0,card:"",payLink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};
   sv();rn();ts("پاک شد");
 }
 
@@ -539,6 +554,7 @@ function applyCode(){
     $("codeStatus").innerHTML=`<div style="color:var(--r);font-size:.78rem">❌ کد نامعتبر است. کد داوران: EITAA100</div>`;
     ts("کد نامعتبر است");
   }
+}
 }
 
 function previewInvoice(){
@@ -577,3 +593,5 @@ onRouteChange();
 </script>
 </body>
 </html>
+                              
+  
