@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
 <meta name="theme-color" content="#ff7a00"/>
-<title>تراز ۳.۲ | هاب مالی هوشمند گروهی</title>
+<title>تراز ۳.۳ | هاب مالی هوشمند گروهی</title>
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <style>
 :root{--bg:#0f1217;--c:#1a1f27;--c2:#232a35;--t:#f1f5f9;--m:#94a3b8;--a:#ff7a00;--b:#2a85ff;--g:#22c55e;--r:#ef4444;--bd:#2d3542}
@@ -16,7 +16,6 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .brand{display:flex;align-items:center;gap:7px}
 .brand svg{width:32px;height:32px;flex-shrink:0;border-radius:8px}
 h1{font-size:.95rem;margin:0;color:var(--a)}
-.topbtns{display:flex;gap:5px}
 .tbtn{background:var(--c2);border:1px solid var(--bd);color:var(--t);padding:4px 8px;border-radius:8px;font-size:.72rem;cursor:pointer}
 .ub{font-size:.73rem;color:var(--g);background:rgba(34,197,94,.12);padding:5px;border-radius:8px;margin-bottom:8px;text-align:center;border:1px solid rgba(34,197,94,.25)}
 .c{background:var(--c);border:1px solid var(--bd);border-radius:13px;padding:10px;margin-bottom:8px}
@@ -35,8 +34,6 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
 .ch b{color:var(--r);cursor:pointer}
 .it{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:.8rem}
 .it:last-child{border-bottom:none}
-.st{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.3);padding:7px;border-radius:8px;margin-bottom:5px;font-size:.8rem;display:flex;justify-content:space-between}
-.st b{color:var(--g)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
 .e{color:var(--m);font-size:.78rem;text-align:center;padding:6px}
@@ -56,14 +53,20 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
 .mb h3{margin:0 0 8px;color:var(--a);font-size:.95rem;text-align:center}
 .jbox{background:rgba(255,122,0,.07);border:1px dashed var(--a);border-radius:12px;padding:10px;font-size:.81rem}
 .note{background:rgba(42,133,255,.1);border:1px solid rgba(42,133,255,.3);color:#bfe0ff;border-radius:9px;padding:7px;font-size:.75rem;line-height:1.6;margin-top:6px}
-.ok-b{background:rgba(34,197,94,.15);color:var(--g);border:1px solid rgba(34,197,94,.35);padding:5px 10px;border-radius:99px;font-size:.77rem;display:inline-block;margin-top:5px}
+.ok-b{background:rgba(34,197,94,.15);color:var(--g);border:1px solid rgba(34,197,94,.35);padding:4px 9px;border-radius:99px;font-size:.75rem;display:inline-block;margin-top:4px}
+.pend-b{background:rgba(255,122,0,.15);color:#ffbe55;border:1px solid rgba(255,122,0,.35);padding:4px 9px;border-radius:99px;font-size:.75rem;display:inline-block;margin-top:4px}
+.stv{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.28);padding:9px;border-radius:11px;margin-bottom:7px;font-size:.82rem}
+.stv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.stv-head b.amt{color:var(--a)}
+.stv-card{font-size:.76rem;color:var(--m);background:var(--c2);padding:6px 8px;border-radius:8px;margin-bottom:5px}
+.stv-card b{color:var(--t)}
 </style>
 </head>
 <body>
 <div id="ts"></div>
 
 <div id="md"><div class="mb">
-  <h3 id="mdTitle">فاکتور آزمایشی داوران</h3>
+  <h3 id="mdTitle">عنوان</h3>
   <div id="mdBody" style="font-size:.84rem;line-height:1.8;background:var(--c2);padding:10px;border-radius:9px"></div>
   <div id="mdActions" style="margin-top:8px"></div>
   <button class="s" style="width:100%;margin-top:6px" onclick="closeModal()">بستن</button>
@@ -72,7 +75,6 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
 <div class="w">
 <header>
   <div class="brand">
-    <!-- لوگوی هندسی کپسولی (انتخاب مورد علاقه شما) -->
     <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd166"/><stop offset="50%" stop-color="#ff7a00"/><stop offset="100%" stop-color="#ff3d00"/></linearGradient>
@@ -85,9 +87,9 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
       <circle cx="32" cy="24" r="4" fill="#0b1020" stroke="#fff" stroke-width="1.8"/>
       <circle cx="32" cy="24" r="1.5" fill="#ff8a00"/>
     </svg>
-    <h1>تراز ۳.۲ | هاب مالی هوشمند</h1>
+    <h1>تراز ۳.۳ | هاب مالی هوشمند</h1>
   </div>
-  <div class="topbtns"><button class="tbtn" onclick="toggleTheme()">🌓 تم</button></div>
+  <div><button class="tbtn" onclick="toggleTheme()">🌓 تم</button></div>
 </header>
 
 <div id="ub" class="ub">در حال راه‌اندازی...</div>
@@ -101,6 +103,12 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
       <input id="bg" type="number" placeholder="سقف بودجه (اختیاری)" oninput="st.bg=+this.value||0;sv();rn()"/>
     </div>
     <div id="bdb"></div>
+  </div>
+
+  <div class="c">
+    <h2><span>💳 کارت دریافت‌کننده</span><button class="s" style="padding:3px 7px" onclick="toggleCards()">کارت اعضا</button></h2>
+    <input id="gcard" placeholder="شماره کارت / شبا پیش‌فرض دریافت‌کننده" oninput="st.card=this.value.trim();sv()"/>
+    <div id="cardsBox" style="display:none;margin-top:6px"></div>
   </div>
 
   <div class="c">
@@ -135,11 +143,11 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
     <div id="el"></div>
   </div>
 
-    <div class="c">
-    <h2>۴. تسویه بهینه (کمترین انتقال)</h2>
+  <div class="c">
+    <h2>۴. تسویه واقعی (کارت‌به‌کارت + تایید دریافت)</h2>
     <div id="sl"></div>
     <div class="g2">
-      <button onclick="cp()">کپی گزارش برای گروه</button>
+      <button onclick="cp()">کپی گزارش گروه</button>
       <button class="b" onclick="shareRep()">📤 اشتراک‌گذاری</button>
     </div>
     <div class="g3">
@@ -147,23 +155,25 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
       <button class="s" onclick="go('link')">🔗 لینک/رسید</button>
       <button class="d" onclick="rst()">🗑️ پاک</button>
     </div>
+    <div class="note">
+      💡 روند واقعی: بدهکار مبلغ را به کارت مقصد واریز می‌کند، «اعلام واریز» را با شماره پیگیری ثبت می‌کند و پس از دیدن پول، دریافت‌کننده «تایید دریافت» را می‌زند.
+    </div>
   </div>
 
-  <!-- بخش داوران: شفاف و بدون ادعای پرداخت واقعی -->
   <div class="c jbox">
-    <h2 style="color:var(--a)">💳 کد تخفیف و درگاه آزمایشی داوران</h2>
-    <div style="margin-bottom:6px">کد تخفیف ۱۰۰٪ بررسی: <b>EITAA100</b></div>
+    <h2 style="color:var(--a)">🧪 بخش داوران (فاکتور آزمایشی، بدون تراکنش واقعی)</h2>
+    <div style="margin-bottom:6px">کد تخفیف ۱۰۰٪ داوران: <b>EITAA100</b></div>
     <div class="r">
-      <input id="cd" value="EITAA100" placeholder="کد تخفیف را وارد کنید"/>
+      <input id="cd" value="EITAA100" placeholder="کد تخفیف داوران"/>
       <button class="g" onclick="applyCode()">بررسی کد</button>
     </div>
     <div id="codeStatus"></div>
     <div class="g2" style="margin-top:6px">
-      <button class="b" onclick="previewInvoice()">پیش‌نمایش فاکتور داوران</button>
-      <button onclick="openExternalPay()">درگاه آزمایشی بیرونی (openLink)</button>
+      <button class="b" onclick="previewInvoice()">پیش‌نمایش فاکتور</button>
+      <button onclick="openExternalPay()">درگاه آزمایشی (openLink)</button>
     </div>
     <div class="note">
-      ℹ️ این بخش ویژه بررسی داوران است. هیچ تراکنش بانکی واقعی انجام نمی‌شود و مبلغ با کد <b>EITAA100</b> صفر محاسبه می‌شود.
+      ℹ️ این قسمت طبق الزام رویداد فقط برای بررسی داوران است و هیچ تراکنش بانکی واقعی انجام نمی‌دهد.
     </div>
   </div>
 </div>
@@ -204,10 +214,10 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
 <div id="page-about" class="p">
   <button class="back-btn" onclick="go('home')">⬅ بازگشت به صفحه تسویه</button>
   <div class="c">
-    <h2>ℹ️ درباره تراز ۳.۲</h2>
+    <h2>ℹ️ درباره تراز ۳.۳</h2>
     <p style="font-size:.82rem;line-height:1.8">
-      هاب مالی هوشمند گروه‌های ایتا با الگوریتم تسویه بهینه (کمترین تعداد انتقال)، بودجه هوشمند، تحلیل گرافیکی، لینک همگام‌سازی گروهی و رسید تصویری.
-      دارای ورود یکپارچه با ایتا، مدیریت دکمه بازگشت در صفحات داخلی، و بخش درگاه آزمایشی داوران با کد EITAA100.
+      هاب مالی هوشمند گروه‌های ایتا با تسویه واقعی کارت‌به‌کارت و تایید دریافت‌کننده، الگوریتم کمترین تعداد انتقال، بودجه هوشمند، تحلیل گرافیکی، لینک همگام‌سازی گروهی و رسید تصویری.
+      دارای ورود یکپارچه با ایتا، مدیریت دکمه بازگشت در صفحات داخلی، و بخش فاکتور آزمایشی داوران با کد EITAA100.
     </p>
   </div>
 </div>
@@ -221,11 +231,11 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
 </nav>
 
 <script>
-const KEY="taraz_v32";
-let st={gn:"گروه بدون نام",bg:0,members:[],expenses:[],codeOk:false};
-let ename="";
+const KEY="taraz_v33";
+let st={gn:"گروه بدون نام",bg:0,card:"",cards:{},members:[],expenses:[],transfers:{},codeOk:false};
+let ename="",lastTr=[],pendingIdx=null;
 const $=i=>document.getElementById(i);
-const ts=m=>{let t=$("ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
+const ts=m=>{let t=$("ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2300)};
 const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 
 function loadState(){
@@ -241,6 +251,8 @@ function loadState(){
     let r=localStorage.getItem(KEY);
     if(r){let o=JSON.parse(r);if(o&&Array.isArray(o.members))st=Object.assign(st,o)}
   }catch(e){}
+  if(!st.cards)st.cards={};
+  if(!st.transfers)st.transfers={};
 }
 
 const wa=window.Eitaa&&window.Eitaa.WebApp;
@@ -294,7 +306,33 @@ function addM(){
   if(st.members.includes(v)){ts("این نام قبلاً اضافه شده");return}
   st.members.push(v);$("mn").value="";sv();rn();
 }
-function dM(i){let n=st.members[i];st.members.splice(i,1);st.expenses=st.expenses.filter(e=>e.payer!==n);sv();rn()}
+function dM(i){
+  let n=st.members[i];
+  st.members.splice(i,1);
+  st.expenses=st.expenses.filter(e=>e.payer!==n);
+  if(st.cards)delete st.cards[n];
+  sv();rn();
+}
+function setCard(i,val){
+  let n=st.members[i];if(!n)return;
+  if(!st.cards)st.cards={};
+  st.cards[n]=val.trim();sv();
+}
+function toggleCards(){
+  let b=$("cardsBox");
+  if(b.style.display==="none"){
+    b.style.display="block";
+    b.innerHTML=st.members.length?st.members.map((m,i)=>`
+      <div class="r">
+        <span style="flex:0 0 72px;font-size:.75rem;color:var(--m);padding-top:6px">${m}</span>
+        <input value="${(st.cards&&st.cards[m])||''}" placeholder="کارت ${m} (اختیاری)" oninput="setCard(${i},this.value)"/>
+      </div>
+    `).join(""):`<div class="e">اول عضو اضافه کنید</div>`;
+  }else{
+    b.style.display="none";
+  }
+}
+function getCard(name){return (st.cards&&st.cards[name])||st.card||""}
 
 function rP(){
   let b=$("pt");
@@ -317,7 +355,7 @@ function addE(){
 }
 function dE(i){st.expenses.splice(i,1);sv();rn()}
 
-  function calc(){
+function calc(){
   if(st.members.length<2||!st.expenses.length)return[];
   let bal={};st.members.forEach(m=>bal[m]=0);
   st.expenses.forEach(e=>{
@@ -339,8 +377,10 @@ function dE(i){st.expenses.splice(i,1);sv();rn()}
   return out;
 }
 
+function trKey(t){return t.from+"|"+t.to+"|"+t.amount}
+
 function rn(){
-  $("gn").value=st.gn;$("bg").value=st.bg||"";
+  $("gn").value=st.gn;$("bg").value=st.bg||"";$("gcard").value=st.card||"";
   let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
   $("bdb").innerHTML=st.bg>0?`<div class="br"><div><span>مصرف بودجه (${Math.min(100,Math.round(tot/st.bg*100))}%)</span><span>${tot.toLocaleString()}/${st.bg.toLocaleString()} ت</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,Math.round(tot/st.bg*100))}%;background:${tot>st.bg?'var(--r)':'linear-gradient(90deg,#ff7a00,#22c55e)'}"></div></div></div>`:"";
   $("ml").innerHTML=st.members.length?st.members.map((m,i)=>`<span>${m}<b onclick="dM(${i})">×</b></span>`).join(""):`<div class="e">عضوی اضافه نشده</div>`;
@@ -350,13 +390,75 @@ function rn(){
   let list=st.expenses.map((e,i)=>({e,i})).filter(({e})=>!q||e.title.includes(q)||e.category.includes(q)||e.payer.includes(q));
   $("ec").textContent=`(${st.expenses.length})`;
   $("el").innerHTML=list.length?list.map(({e,i})=>`<div class="it"><div><b>${e.payer}</b> بابت ${e.title} <small style="color:var(--m)">(${e.category})</small> <span onclick="dE(${i})" style="color:var(--r);cursor:pointer">[حذف]</span></div><div style="color:var(--a);font-weight:bold">${e.amount.toLocaleString()} ت</div></div>`).join(""):`<div class="e">هزینه‌ای یافت نشد</div>`;
-  let tr=calc();
-  $("sl").innerHTML=tr.length?tr.map(t=>`<div class="st"><span><b>${t.from}</b> باید به <b>${t.to}</b> بدهد</span><span>${t.amount.toLocaleString()} ت</span></div>`).join(""):`<div class="e">تسویه‌ای نیست (یا حساب‌ها صاف است ✅)</div>`;
+
+  let tr=calc();lastTr=tr;
+  $("sl").innerHTML=tr.length?tr.map((t,i)=>{
+    let key=trKey(t),info=(st.transfers&&st.transfers[key])||{},card=getCard(t.to);
+    let statusHtml="",actionHtml="";
+    if(info.status==="done"){
+      statusHtml=`<div><span class="ok-b">✅ تسویه‌شده و تایید دریافت (${info.date||''})</span></div>`;
+      actionHtml=`<div class="g2" style="margin-top:5px"><button class="s" style="padding:6px;font-size:.75rem" onclick="undoPay(${i})">بازنشانی وضعیت</button></div>`;
+    }else if(info.status==="pending"){
+      statusHtml=`<div><span class="pend-b">⏳ در انتظار تایید دریافت‌کننده — کد پیگیری: ${info.ref||'-'} (${info.date||''})</span></div>`;
+      actionHtml=`<div class="g2" style="margin-top:5px"><button class="g" style="padding:6px;font-size:.75rem" onclick="confirmPay(${i})">تایید دریافت وجه ✅</button><button class="s" style="padding:6px;font-size:.75rem" onclick="undoPay(${i})">انصراف</button></div>`;
+    }else{
+      actionHtml=`<div class="g2" style="margin-top:5px"><button class="b" style="padding:6px;font-size:.75rem" onclick="copyPayInfo(${i})">کپی کارت و مبلغ</button><button class="g" style="padding:6px;font-size:.75rem" onclick="openPayModal(${i})">اعلام واریز</button></div>`;
+    }
+    return `<div class="stv">
+      <div class="stv-head"><span><b>${t.from}</b> باید به <b>${t.to}</b> بدهد</span><b class="amt">${t.amount.toLocaleString()} ت</b></div>
+      <div class="stv-card">کارت مقصد (${t.to}): ${card?`<b>${card}</b>`:'<span style="color:var(--r)">در تنظیمات گروه ثبت نشده</span>'}</div>
+      ${statusHtml}${actionHtml}
+    </div>`;
+  }).join(""):`<div class="e">تسویه‌ای نیست (یا حساب‌ها صاف است ✅)</div>`;
+
   if(st.codeOk){
     $("codeStatus").innerHTML=`<div class="ok-b">✅ کد EITAA100 معتبر است (فاکتور آزمایشی: ۰ تومان — بدون تراکنش بانکی)</div>`;
   }else{
     $("codeStatus").innerHTML="";
   }
+}
+
+function copyPayInfo(i){
+  let t=lastTr[i];if(!t)return;
+  let card=getCard(t.to);
+  let txt=`شماره کارت مقصد: ${card||'---'}\nمبلغ: ${t.amount.toLocaleString()} تومان\nبابت تسویه تراز (از ${t.from} به ${t.to})`;
+  navigator.clipboard&&navigator.clipboard.writeText(txt);
+  ts("کارت مقصد و مبلغ کپی شد");
+}
+
+function openPayModal(i){
+  let t=lastTr[i];if(!t)return;
+  pendingIdx=i;
+  let card=getCard(t.to);
+  $("mdTitle").textContent="💳 اعلام واریز کارت‌به‌کارت";
+  $("mdBody").innerHTML=`<b>از:</b> ${t.from}<br/><b>به:</b> ${t.to}<br/><b>مبلغ:</b> ${t.amount.toLocaleString()} تومان<br/><b>کارت مقصد:</b> ${card?`<span style="color:var(--a);font-weight:bold">${card}</span>`:'<span style="color:var(--r)">ثبت نشده</span>'}<br/><br/>پس از واریز واقعی مبلغ به کارت بالا، شماره پیگیری یا ۴ رقم آخر کارت خود را وارد کنید:`;
+  $("mdActions").innerHTML=`<input id="refInput" placeholder="شماره پیگیری / ۴ رقم آخر کارت" style="margin-bottom:6px"/><button class="g" style="width:100%" onclick="submitPay()">ثبت اعلام واریز</button>`;
+  $("md").classList.add("on");
+}
+
+function submitPay(){
+  let i=pendingIdx;if(i==null)return;
+  let t=lastTr[i];if(!t)return;
+  let inp=$("refInput");
+  let ref=inp?inp.value.trim():"";
+  if(!ref){ts("شماره پیگیری را وارد کنید");return}
+  if(!st.transfers)st.transfers={};
+  st.transfers[trKey(t)]={status:"pending",ref,date:new Date().toLocaleDateString("fa-IR")};
+  sv();closeModal();rn();ts("واریز اعلام شد؛ منتظر تایید دریافت‌کننده");
+}
+
+function confirmPay(i){
+  let t=lastTr[i];if(!t)return;
+  if(!st.transfers)st.transfers={};
+  let key=trKey(t);
+  st.transfers[key]=Object.assign({},st.transfers[key],{status:"done",date:new Date().toLocaleDateString("fa-IR")});
+  sv();rn();ts("دریافت وجه تایید شد ✅");
+}
+
+function undoPay(i){
+  let t=lastTr[i];if(!t)return;
+  if(st.transfers)delete st.transfers[trKey(t)];
+  sv();rn();ts("وضعیت تسویه بازنشانی شد");
 }
 
 function an(){
@@ -376,18 +478,22 @@ function an(){
   $("c2").innerHTML=Object.keys(bc).length?Object.entries(bc).map(([c,v])=>`<div class="br"><div><span>${c}</span><span>${v.toLocaleString()} ت</span></div><div class="tr"><div class="fl" style="width:${Math.round(v/mc*100)}%"></div></div></div>`).join(""):`<div class="e">هزینه‌ای نیست</div>`;
 }
 
-function cp(){
+function reportText(){
   let tr=calc(),tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  let tx=`📊 گزارش تراز (${st.gn})\nمجموع خرج: ${tot.toLocaleString()} تومان\n\n💸 تسویه بهینه:\n`+tr.map(t=>`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان`).join("\n")+`\n\nساخته‌شده با برنامک تراز در ایتا`;
-  navigator.clipboard&&navigator.clipboard.writeText(tx);
-  ts("گزارش کپی شد!");
+  let tx=`📊 گزارش تراز (${st.gn})\nمجموع خرج: ${tot.toLocaleString()} تومان\n\n💸 تسویه بهینه:\n`;
+  tr.forEach(t=>{
+    let card=getCard(t.to);
+    tx+=`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان${card?` (کارت: ${card})`:''}\n`;
+  });
+  tx+=`\nساخته‌شده با برنامک تراز در ایتا`;
+  return tx;
 }
+function cp(){navigator.clipboard&&navigator.clipboard.writeText(reportText());ts("گزارش کپی شد!")}
 function shareRep(){
-  let tr=calc(),tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  let tx=`📊 گزارش تراز (${st.gn})\nمجموع خرج: ${tot.toLocaleString()} تومان\n\n💸 تسویه بهینه:\n`+tr.map(t=>`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان`).join("\n");
+  let tx=reportText();
   if(navigator.share){navigator.share({title:"گزارش تراز",text:tx}).catch(()=>{});}
   else{cp();}
-  }
+}
 
 function mkL(){
   let u=location.origin+location.pathname+"?d="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(st)))));
@@ -401,14 +507,16 @@ function rcp(){
   x.fillStyle="#fff";x.font="bold 30px Tahoma";x.textAlign="center";x.fillText("رسید تسویه تراز",W/2,65);
   let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
   x.fillStyle="#ff9a2e";x.font="20px Tahoma";x.fillText(`${st.gn} | مجموع: ${tot.toLocaleString()} تومان`,W/2,108);
-  x.textAlign="right";x.fillStyle="#fff";x.font="20px Tahoma";let y=175;
-  calc().forEach(t=>{x.fillText(`${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان`,W-35,y);y+=42});
+  x.textAlign="right";x.fillStyle="#fff";x.font="19px Tahoma";let y=170;
+  calc().forEach(t=>{x.fillText(`${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان`,W-35,y);y+=38});
+  x.fillStyle="#9fb0c9";x.font="16px Tahoma";x.textAlign="center";
+  x.fillText("تسویه واقعی کارت‌به‌کارت با تایید دریافت‌کننده",W/2,H-32);
   let a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="taraz-receipt.png";a.click();
   ts("رسید تصویری دانلود شد!");
 }
 
 function demo(){
-  st={gn:"سفر شمال",bg:2500000,members:["آرمین","سارا","علی","مریم"],codeOk:false,expenses:[
+  st={gn:"سفر شمال",bg:2500000,card:"6037-9977-1234-5678",cards:{},members:["آرمین","سارا","علی","مریم"],transfers:{},codeOk:false,expenses:[
     {payer:"آرمین",amount:400000,title:"بنزین",category:"سفر",parts:["آرمین","سارا","علی","مریم"]},
     {payer:"سارا",amount:850000,title:"شام رستوران",category:"غذا",parts:["آرمین","سارا","علی","مریم"]},
     {payer:"علی",amount:600000,title:"اجاره ویلا",category:"اقامت",parts:["آرمین","سارا","علی","مریم"]}
@@ -416,13 +524,16 @@ function demo(){
   sv();rn();ts("نمونه سفر بارگذاری شد");
 }
 
-function rst(){if(!confirm("همه اطلاعات پاک شود؟"))return;st={gn:"گروه بدون نام",bg:0,members:[],expenses:[],codeOk:false};sv();rn();ts("پاک شد")}
+function rst(){
+  if(!confirm("همه اطلاعات پاک شود؟"))return;
+  st={gn:"گروه بدون نام",bg:0,card:"",cards:{},members:[],expenses:[],transfers:{},codeOk:false};
+  sv();rn();ts("پاک شد");
+}
 
 function applyCode(){
   let code=($("cd").value||"").trim().toUpperCase();
   if(code==="EITAA100"){
-    st.codeOk=true;sv();rn();
-    ts("کد EITAA100 معتبر است (آزمایشی)");
+    st.codeOk=true;sv();rn();ts("کد EITAA100 معتبر است (آزمایشی)");
   }else{
     st.codeOk=false;sv();
     $("codeStatus").innerHTML=`<div style="color:var(--r);font-size:.78rem">❌ کد نامعتبر است. کد داوران: EITAA100</div>`;
@@ -432,10 +543,7 @@ function applyCode(){
 
 function previewInvoice(){
   let code=($("cd").value||"").trim().toUpperCase();
-  if(code!=="EITAA100"){
-    ts("ابتدا کد EITAA100 را وارد و بررسی کنید");
-    return;
-  }
+  if(code!=="EITAA100"){ts("ابتدا کد EITAA100 را بررسی کنید");return}
   st.codeOk=true;sv();rn();
   $("mdTitle").textContent="🧾 پیش‌نمایش فاکتور آزمایشی داوران";
   $("mdBody").innerHTML=`
@@ -443,7 +551,7 @@ function previewInvoice(){
     <b>کد تخفیف:</b> EITAA100 (۱۰۰٪)<br/>
     <b>مبلغ اصلی:</b> ۵۰,۰۰۰ تومان<br/>
     <b>مبلغ قابل پرداخت:</b> <span style="color:var(--g);font-weight:bold">۰ تومان</span><br/><br/>
-    <span style="color:#ffbe55">این فقط یک فاکتور آزمایشی برای بررسی داوران است و هیچ تراکنش بانکی واقعی انجام نمی‌شود.</span>
+    <span style="color:#ffbe55">این فقط فاکتور آزمایشی برای بررسی داوران است و هیچ تراکنش بانکی واقعی انجام نمی‌شود.</span>
   `;
   $("mdActions").innerHTML=`<button class="s" style="width:100%" onclick="closeModal()">متوجه شدم (بدون تراکنش واقعی)</button>`;
   $("md").classList.add("on");
@@ -451,10 +559,7 @@ function previewInvoice(){
 
 function openExternalPay(){
   let code=($("cd").value||"").trim().toUpperCase();
-  if(code!=="EITAA100"){
-    ts("کد داوران EITAA100 را وارد کنید");
-    return;
-  }
+  if(code!=="EITAA100"){ts("کد داوران EITAA100 را وارد کنید");return}
   let u="https://arminasaki558-droid.github.io/dang-gir/pay.html?code=EITAA100";
   if(wa&&wa.openLink){
     wa.openLink(u);
@@ -472,4 +577,3 @@ onRouteChange();
 </script>
 </body>
 </html>
-                                                                                                                                                                                                                                                                     }
