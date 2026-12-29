@@ -3,73 +3,63 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-<meta name="theme-color" content="#ff7a00"/>
-<title>تراز ۳.۴ | هاب مالی هوشمند گروهی</title>
+<title>تراز ۳.۵ | هاب مالی هوشمند</title>
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <style>
 :root{--bg:#0f1217;--c:#1a1f27;--c2:#232a35;--t:#f1f5f9;--m:#94a3b8;--a:#ff7a00;--b:#2a85ff;--g:#22c55e;--r:#ef4444;--bd:#2d3542}
 body.light{--bg:#f4f6f9;--c:#fff;--c2:#eef2f7;--t:#1e293b;--m:#64748b;--bd:#dde4ee}
-*{box-sizing:border-box;font-family:Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:10px 10px 78px;background:var(--bg);color:var(--t);transition:.2s}
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{margin:0;padding:10px 10px 76px;background:var(--bg);color:var(--t)}
 .w{max-width:540px;margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px}
 .brand{display:flex;align-items:center;gap:7px}
-.brand svg{width:32px;height:32px;flex-shrink:0;border-radius:8px}
-h1{font-size:.95rem;margin:0;color:var(--a)}
-.tbtn{background:var(--c2);border:1px solid var(--bd);color:var(--t);padding:4px 8px;border-radius:8px;font-size:.72rem;cursor:pointer}
+.brand svg{width:30px;height:30px;border-radius:8px}
+h1{font-size:.92rem;margin:0;color:var(--a)}
+.tbtn{background:var(--c2);border:1px solid var(--bd);color:var(--t);padding:4px 8px;border-radius:8px;font-size:.72rem}
 .ub{font-size:.73rem;color:var(--g);background:rgba(34,197,94,.12);padding:5px;border-radius:8px;margin-bottom:8px;text-align:center;border:1px solid rgba(34,197,94,.25)}
-.c{background:var(--c);border:1px solid var(--bd);border-radius:13px;padding:10px;margin-bottom:8px}
-h2{font-size:.82rem;margin:0 0 6px;color:var(--m);display:flex;justify-content:space-between;align-items:center;gap:5px}
+.c{background:var(--c);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:8px}
+h2{font-size:.8rem;margin:0 0 6px;color:var(--m);display:flex;justify-content:space-between;align-items:center}
 .r{display:flex;gap:5px;margin-bottom:5px}.r>*{flex:1}
-input,select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--c2);color:var(--t);font-size:.8rem;outline:none}
-input:focus,select:focus{border-color:var(--a)}
-button{background:var(--a);color:#fff;border:none;padding:8px;border-radius:8px;font-size:.8rem;font-weight:bold;cursor:pointer;transition:.12s}
-button:active{transform:scale(.97)}
+input,select{width:100%;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--c2);color:var(--t);font-size:.79rem}
+button{background:var(--a);color:#fff;border:none;padding:8px;border-radius:8px;font-size:.79rem;font-weight:bold}
 button.s{background:var(--c2);color:var(--t);border:1px solid var(--bd)}
-button.b{background:var(--b)}button.g{background:var(--g)}
-button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239,68,68,.35)}
-.back-btn{width:100%;margin-bottom:8px;background:var(--c2);color:var(--t);border:1px solid var(--bd);padding:8px;border-radius:10px;font-size:.82rem;display:flex;align-items:center;justify-content:center;gap:5px}
-.ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.ch span{background:var(--c2);border:1px solid var(--bd);padding:3px 8px;border-radius:99px;font-size:.76rem;display:flex;align-items:center;gap:4px}
-.ch b{color:var(--r);cursor:pointer}
-.it{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:.8rem}
-.it:last-child{border-bottom:none}
+button.b{background:var(--b)}button.g{background:var(--g)}button.d{background:rgba(239,68,68,.2);color:var(--r)}
+.ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.ch span{background:var(--c2);border:1px solid var(--bd);padding:3px 8px;border-radius:99px;font-size:.75rem}
+.ch b{color:var(--r);cursor:pointer;margin-right:3px}
+.it{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:.78rem}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
-.e{color:var(--m);font-size:.78rem;text-align:center;padding:6px}
+.e{color:var(--m);font-size:.77rem;text-align:center;padding:6px}
 .p{display:none}.p.on{display:block}
-.nav{position:fixed;bottom:0;left:0;right:0;height:58px;background:var(--c);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);z-index:50}
-.nav button{background:transparent;color:var(--m);border:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;gap:2px;font-weight:normal}
+.back{width:100%;margin-bottom:8px;background:var(--c2);color:var(--t);border:1px solid var(--bd);padding:8px;border-radius:9px;font-size:.8rem}
+.nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:var(--c);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{background:transparent;color:var(--m);border:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem}
 .nav button.on{color:var(--a);font-weight:bold}
-.nav span{font-size:1.05rem}
-.br{margin-bottom:6px;font-size:.76rem}.br div:first-child{display:flex;justify-content:space-between;margin-bottom:2px}
+.stv{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);padding:8px;border-radius:10px;margin-bottom:6px;font-size:.8rem}
+.stv-head{display:flex;justify-content:space-between;margin-bottom:4px}
+.stv-card{font-size:.74rem;color:var(--m);background:var(--c2);padding:5px 7px;border-radius:7px;margin-bottom:4px}
+.ok-b{background:rgba(34,197,94,.15);color:var(--g);border:1px solid rgba(34,197,94,.35);padding:3px 8px;border-radius:99px;font-size:.73rem;display:inline-block;margin-top:3px}
+.pend-b{background:rgba(255,122,0,.15);color:#ffbe55;border:1px solid rgba(255,122,0,.35);padding:3px 8px;border-radius:99px;font-size:.73rem;display:inline-block;margin-top:3px}
+.br{margin-bottom:6px;font-size:.75rem}.br div:first-child{display:flex;justify-content:space-between}
 .tr{height:7px;background:var(--c2);border-radius:99px;overflow:hidden}
-.fl{height:100%;background:linear-gradient(90deg,#ff7a00,#ffb347)}
-#ts{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-80px);background:#22c55e;color:#fff;padding:6px 12px;border-radius:99px;font-size:.75rem;font-weight:bold;transition:.25s;z-index:99;white-space:nowrap}
+.fl{height:100%;background:linear-gradient(90deg,#ff7a00,#22c55e)}
+#ts{position:fixed;top:10px;left:50%;transform:translateX(-50%) translateY(-80px);background:#22c55e;color:#fff;padding:6px 12px;border-radius:99px;font-size:.74rem;transition:.25s;z-index:99}
 #ts.on{transform:translateX(-50%) translateY(0)}
 #md{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:14px;z-index:100}
 #md.on{display:flex}
-.mb{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;max-width:400px;width:100%;text-align:right}
-.mb h3{margin:0 0 8px;color:var(--a);font-size:.95rem;text-align:center}
-.jbox{background:rgba(255,122,0,.07);border:1px dashed var(--a);border-radius:12px;padding:10px;font-size:.81rem}
-.note{background:rgba(42,133,255,.1);border:1px solid rgba(42,133,255,.3);color:#bfe0ff;border-radius:9px;padding:7px;font-size:.75rem;line-height:1.6;margin-top:6px}
-.ok-b{background:rgba(34,197,94,.15);color:var(--g);border:1px solid rgba(34,197,94,.35);padding:4px 9px;border-radius:99px;font-size:.75rem;display:inline-block;margin-top:4px}
-.pend-b{background:rgba(255,122,0,.15);color:#ffbe55;border:1px solid rgba(255,122,0,.35);padding:4px 9px;border-radius:99px;font-size:.75rem;display:inline-block;margin-top:4px}
-.stv{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.28);padding:9px;border-radius:11px;margin-bottom:7px;font-size:.82rem}
-.stv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
-.stv-head b.amt{color:var(--a)}
-.stv-card{font-size:.76rem;color:var(--m);background:var(--c2);padding:6px 8px;border-radius:8px;margin-bottom:5px}
-.stv-card b{color:var(--t)}
+.mb{background:var(--c);border:1px solid var(--bd);border-radius:14px;padding:14px;max-width:400px;width:100%}
+.jbox{background:rgba(255,122,0,.07);border:1px dashed var(--a);border-radius:12px;padding:10px;font-size:.79rem}
+.note{background:rgba(42,133,255,.1);border:1px solid rgba(42,133,255,.3);color:#bfe0ff;border-radius:8px;padding:6px;font-size:.73rem;line-height:1.6;margin-top:5px}
 </style>
 </head>
 <body>
 <div id="ts"></div>
-
 <div id="md"><div class="mb">
-  <h3 id="mdTitle">عنوان</h3>
-  <div id="mdBody" style="font-size:.84rem;line-height:1.8;background:var(--c2);padding:10px;border-radius:9px"></div>
-  <div id="mdActions" style="margin-top:8px"></div>
-  <button class="s" style="width:100%;margin-top:6px" onclick="closeModal()">بستن</button>
+  <b id="mdT" style="color:var(--a);display:block;text-align:center;margin-bottom:6px">عنوان</b>
+  <div id="mdB" style="font-size:.82rem;line-height:1.8;background:var(--c2);padding:8px;border-radius:8px"></div>
+  <div id="mdA" style="margin-top:8px"></div>
+  <button class="s" style="width:100%;margin-top:6px" onclick="document.getElementById('md').classList.remove('on')">بستن</button>
 </div></div>
 
 <div class="w">
@@ -77,181 +67,150 @@ button.d{background:rgba(239,68,68,.18);color:var(--r);border:1px solid rgba(239
   <div class="brand">
     <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd166"/><stop offset="50%" stop-color="#ff7a00"/><stop offset="100%" stop-color="#ff3d00"/></linearGradient>
+        <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd166"/><stop offset="100%" stop-color="#ff3d00"/></linearGradient>
         <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8bf6ff"/><stop offset="100%" stop-color="#2a85ff"/></linearGradient>
       </defs>
       <rect width="64" height="64" fill="#131a2e"/>
       <path d="M29 11 C22 13 16 19 15 26 C14.5 28.5 16.5 31 19 31 L29 31 C30.5 31 31.5 30 31.5 28.5 L31.5 13 C31.5 11.5 30.5 10.8 29 11 Z" fill="url(#gw)"/>
       <path d="M35 34 C42 32 48 26 49 19 C49.5 16.5 47.5 14 45 14 L35 14 C33.5 14 32.5 15 32.5 16.5 L32.5 32 C32.5 33.5 33.5 34.2 35 34 Z" fill="url(#gc)"/>
-      <line x1="13" y1="34" x2="51" y2="15" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="13" y1="34" x2="51" y2="15" stroke="#fff" stroke-width="2.5"/>
       <circle cx="32" cy="24" r="4" fill="#0b1020" stroke="#fff" stroke-width="1.8"/>
-      <circle cx="32" cy="24" r="1.5" fill="#ff8a00"/>
     </svg>
-    <h1>تراز ۳.۴ | هاب مالی هوشمند</h1>
+    <h1>تراز ۳.۵ | هاب مالی هوشمند</h1>
   </div>
-  <div><button class="tbtn" onclick="toggleTheme()">🌓 تم</button></div>
+  <button class="tbtn" onclick="document.body.classList.toggle('light')">🌓 تم</button>
 </header>
 
 <div id="ub" class="ub">در حال راه‌اندازی...</div>
 
 <!-- تب ۱: خانه -->
-<div id="page-home" class="p on">
+<div id="p-home" class="p on">
   <div class="c">
     <h2><span>🏷️ گروه و بودجه</span><button class="s" style="padding:3px 7px" onclick="demo()">نمونه سفر</button></h2>
     <div class="r">
-      <input id="gn" placeholder="نام گروه (مثلاً سفر شمال)" oninput="st.gn=this.value;sv()"/>
-      <input id="bg" type="number" placeholder="سقف بودجه (اختیاری)" oninput="st.bg=+this.value||0;sv();rn()"/>
+      <input id="gn" placeholder="نام گروه" oninput="st.gn=this.value;sv()"/>
+      <input id="bg" type="number" placeholder="سقف بودجه" oninput="st.bg=+this.value||0;sv();rn()"/>
     </div>
     <div id="bdb"></div>
   </div>
 
   <div class="c">
-    <h2><span>💳 کارت و درگاه دریافت‌کننده</span><button class="s" style="padding:3px 7px" onclick="toggleCards()">تنظیمات اعضا</button></h2>
-    <input id="gcard" placeholder="شماره کارت / شبا پیش‌فرض دریافت‌کننده" oninput="st.card=this.value.trim();sv()"/>
-    <input id="gplink" placeholder="لینک درگاه پرداخت پیش‌فرض (اختیاری)" oninput="st.payLink=this.value.trim();sv()" style="margin-top:5px"/>
+    <h2><span>💳 کارت و درگاه طلبکار</span><button class="s" style="padding:3px 7px" onclick="tglCards()">اعضا</button></h2>
+    <input id="gcard" placeholder="شماره کارت پیش‌فرض طلبکار" oninput="st.card=this.value.trim();sv()"/>
+    <input id="glink" placeholder="لینک درگاه پرداخت پیش‌فرض (اختیاری)" oninput="st.plink=this.value.trim();sv()" style="margin-top:5px"/>
     <div id="cardsBox" style="display:none;margin-top:6px"></div>
   </div>
 
   <div class="c">
     <h2>۱. اعضای گروه</h2>
-    <div class="r"><input id="mn" placeholder="مثلاً: علی، سارا..."/><button onclick="addM()">افزودن</button></div>
+    <div class="r"><input id="mn" placeholder="مثلاً علی، سارا..."/><button onclick="addM()">افزودن</button></div>
     <div id="ml" class="ch"></div>
   </div>
 
   <div class="c">
-    <h2>۲. ثبت هزینه هوشمند</h2>
-    <div class="r">
-      <select id="py"></select>
-      <select id="ct"><option>غذا</option><option>سفر</option><option>اقامت</option><option>تفریح</option><option>خرید</option><option>سایر</option></select>
-    </div>
-    <div class="r">
-      <input id="am" type="number" inputmode="numeric" placeholder="مبلغ به تومان"/>
-      <input id="ti" placeholder="بابت چه چیزی؟"/>
-    </div>
-    <div class="r">
-      <select id="md0" onchange="rP()">
-        <option value="all">تقسیم مساوی بین همه اعضا</option>
-        <option value="some">تقسیم فقط بین انتخاب‌شده‌ها</option>
-      </select>
-    </div>
+    <h2>۲. ثبت هزینه</h2>
+    <div class="r"><select id="py"></select><select id="ct"><option>غذا</option><option>سفر</option><option>اقامت</option><option>تفریح</option><option>سایر</option></select></div>
+    <div class="r"><input id="am" type="number" placeholder="مبلغ به تومان"/><input id="ti" placeholder="بابت چه چیزی؟"/></div>
+    <div class="r"><select id="md0" onchange="rP()"><option value="all">مساوی بین همه</option><option value="some">فقط انتخاب‌شده‌ها</option></select></div>
     <div id="pt" class="ch" style="display:none"></div>
-    <button style="width:100%;margin-top:6px" onclick="addE()">ثبت هزینه در تراز</button>
+    <button style="width:100%;margin-top:5px" onclick="addE()">ثبت هزینه</button>
   </div>
 
-  <div class="c">
-    <h2><span>۳. لیست هزینه‌ها</span><span id="ec" style="font-size:.74rem"></span></h2>
-    <div class="r"><input id="q" placeholder="جستجو در هزینه‌ها..." oninput="rn()"/></div>
-    <div id="el"></div>
-  </div>
+  <div class="c"><h2>۳. هزینه‌ها</h2><div id="el"></div></div>
 
   <div class="c">
-    <h2>۴. تسویه واقعی (کارت‌به‌کارت + درگاه شخصی طلبکار)</h2>
+    <h2>۴. تسویه واقعی (کارت‌به‌کارت / درگاه طلبکار)</h2>
     <div id="sl"></div>
     <div class="g2">
-      <button onclick="cp()">کپی گزارش گروه</button>
+      <button onclick="cp()">کپی گزارش</button>
       <button class="b" onclick="shareRep()">📤 اشتراک‌گذاری</button>
     </div>
     <div class="g3">
-      <button class="s" onclick="go('analytics')">📊 تحلیل</button>
-      <button class="s" onclick="go('link')">🔗 لینک/رسید</button>
+      <button class="s" onclick="go('ana')">📊 تحلیل</button>
+      <button class="s" onclick="go('lnk')">🔗 لینک/رسید</button>
       <button class="d" onclick="rst()">🗑️ پاک</button>
     </div>
     <div class="note">
-      💡 هر عضو می‌تواند کارت و لینک درگاه شخصی خودش را در «تنظیمات اعضا» ثبت کند. پول مستقیم به حساب خود طلبکار می‌رود و برنامه فقط وضعیت را ثبت و تایید می‌کند.
+      💡 بدهکار مبلغ را به کارت یا درگاه شخصی طلبکار واریز می‌کند، شماره پیگیری را می‌زند و طلبکار بعد از دیدن پول «تایید دریافت» را می‌زند. پول به حساب سازنده برنامه نمی‌رود.
     </div>
   </div>
 
   <div class="c jbox">
     <h2 style="color:var(--a)">🧪 بخش داوران (فاکتور آزمایشی، بدون تراکنش واقعی)</h2>
-    <div style="margin-bottom:6px">کد تخفیف ۱۰۰٪ داوران: <b>EITAA100</b></div>
-    <div class="r">
-      <input id="cd" value="EITAA100" placeholder="کد تخفیف داوران"/>
-      <button class="g" onclick="applyCode()">بررسی کد</button>
+    <div>کد داوران: <b>EITAA100</b></div>
+    <div class="r" style="margin-top:5px">
+      <input id="cd" value="EITAA100"/>
+      <button class="g" onclick="chkCode()">بررسی کد</button>
     </div>
     <div id="codeStatus"></div>
-    <div class="g2" style="margin-top:6px">
-      <button class="b" onclick="previewInvoice()">پیش‌نمایش فاکتور</button>
-      <button onclick="openExternalPay()">درگاه آزمایشی (openLink)</button>
+    <div class="g2" style="margin-top:5px">
+      <button class="b" onclick="prevInv()">پیش‌نمایش فاکتور</button>
+      <button onclick="openPay()">درگاه آزمایشی (openLink)</button>
     </div>
-    <div class="note">
-      ℹ️ این قسمت طبق الزام رویداد فقط برای بررسی داوران است و هیچ تراکنش بانکی واقعی انجام نمی‌دهد.
-    </div>
+    <div class="note">ℹ️ این بخش طبق الزام رویداد فقط برای تست داوران است و هیچ تراکنش بانکی واقعی ندارد.</div>
   </div>
 </div>
 
 <!-- تب ۲: تحلیل -->
-<div id="page-analytics" class="p">
-  <button class="back-btn" onclick="go('home')">⬅ بازگشت به صفحه تسویه</button>
+<div id="p-ana" class="p">
+  <button class="back" onclick="go('home')">⬅ بازگشت به تسویه</button>
   <div class="c">
-    <h2>📊 داشبورد تحلیل هوشمند</h2>
+    <h2>📊 تحلیل گروه</h2>
     <div class="g2">
-      <div class="c" style="text-align:center;margin:0">مجموع خرج<b id="s1" style="display:block;color:var(--a)">۰</b></div>
-      <div class="c" style="text-align:center;margin:0">میانگین سرانه<b id="s2" style="display:block;color:var(--a)">۰</b></div>
-      <div class="c" style="text-align:center;margin:0">تعداد هزینه<b id="s3" style="display:block;color:var(--a)">۰</b></div>
-      <div class="c" style="text-align:center;margin:0">گران‌ترین<b id="s4" style="display:block;color:var(--a)">۰</b></div>
+      <div class="c" style="text-align:center;margin:0">مجموع<b id="s1" style="display:block;color:var(--a)">۰</b></div>
+      <div class="c" style="text-align:center;margin:0">سرانه<b id="s2" style="display:block;color:var(--a)">۰</b></div>
     </div>
   </div>
-  <div class="c"><h2>📈 پرداختی هر عضو</h2><div id="c1"></div></div>
-  <div class="c"><h2>🍕 تفکیک دسته‌ها</h2><div id="c2"></div></div>
+  <div class="c"><h2>📈 پرداختی اعضا</h2><div id="c1"></div></div>
+  <div class="c"><h2>🍕 دسته‌ها</h2><div id="c2"></div></div>
 </div>
 
 <!-- تب ۳: لینک و رسید -->
-<div id="page-link" class="p">
-  <button class="back-btn" onclick="go('home')">⬅ بازگشت به صفحه تسویه</button>
+<div id="p-lnk" class="p">
+  <button class="back" onclick="go('home')">⬅ بازگشت به تسویه</button>
   <div class="c">
-    <h2>🔗 همگام‌سازی گروهی</h2>
-    <p style="font-size:.8rem;color:var(--m)">لینک فشرده بساز و در گروه ایتا بفرست تا بقیه هم همین خرج‌ها را ببینند.</p>
+    <h2>🔗 لینک همگام‌سازی گروه</h2>
     <button style="width:100%" onclick="mkL()">ساخت لینک گروه</button>
-    <div id="lb" style="margin-top:6px"></div>
+    <div id="lb" style="margin-top:5px"></div>
   </div>
   <div class="c">
     <h2>🧾 رسید تصویری PNG</h2>
-    <button class="g" style="width:100%" onclick="rcp()">دانلود رسید تصویری</button>
-    <canvas id="cv" width="600" height="700" style="display:none"></canvas>
+    <button class="g" style="width:100%" onclick="rcp()">دانلود رسید PNG</button>
+    <canvas id="cv" width="600" height="680" style="display:none"></canvas>
   </div>
 </div>
 
 <!-- تب ۴: درباره -->
-<div id="page-about" class="p">
-  <button class="back-btn" onclick="go('home')">⬅ بازگشت به صفحه تسویه</button>
+<div id="p-abt" class="p">
+  <button class="back" onclick="go('home')">⬅ بازگشت به تسویه</button>
   <div class="c">
-    <h2>ℹ️ درباره تراز ۳.۴</h2>
-    <p style="font-size:.82rem;line-height:1.8">
-      هاب مالی هوشمند گروه‌های ایتا با تسویه واقعی کارت‌به‌کارت و درگاه شخصی طلبکار، تایید دریافت‌کننده، الگوریتم کمترین تعداد انتقال، بودجه هوشمند، تحلیل گرافیکی، لینک همگام‌سازی گروهی و رسید تصویری.
-      دارای ورود یکپارچه با ایتا، مدیریت دکمه بازگشت در صفحات داخلی، و بخش فاکتور آزمایشی داوران با کد EITAA100.
+    <h2>ℹ️ درباره تراز ۳.۵</h2>
+    <p style="font-size:.8rem;line-height:1.8">
+      هاب مالی گروه‌های ایتا با تسویه واقعی کارت‌به‌کارت/درگاه شخصی طلبکار، تایید دریافت، الگوریتم کمترین انتقال، بودجه هوشمند، تحلیل گرافیکی، لینک همگام‌سازی و رسید PNG. دارای ورود یکپارچه با ایتا و مدیریت دکمه بازگشت در صفحات داخلی.
     </p>
   </div>
 </div>
 </div>
 
 <nav class="nav">
-  <button id="nav-home" class="on" onclick="go('home')"><span>💸</span>تسویه</button>
-  <button id="nav-analytics" onclick="go('analytics')"><span>📊</span>تحلیل</button>
-  <button id="nav-link" onclick="go('link')"><span>🔗</span>لینک/رسید</button>
-  <button id="nav-about" onclick="go('about')"><span>ℹ️</span>درباره</button>
+  <button id="n-home" class="on" onclick="go('home')"><span>💸</span>تسویه</button>
+  <button id="n-ana" onclick="go('ana')"><span>📊</span>تحلیل</button>
+  <button id="n-lnk" onclick="go('lnk')"><span>🔗</span>لینک/رسید</button>
+  <button id="n-abt" onclick="go('abt')"><span>ℹ️</span>درباره</button>
 </nav>
 
 <script>
-const KEY="taraz_v34";
-let st={gn:"گروه بدون نام",bg:0,card:"",payLink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};
-let ename="",lastTr=[],pendingIdx=null;
+const K="taraz_v35";
+let st={gn:"گروه بدون نام",bg:0,card:"",plink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};
+let ename="",lastTr=[],pendIdx=null;
 const $=i=>document.getElementById(i);
-const ts=m=>{let t=$("ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2300)};
-const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const ts=m=>{let t=$("ts");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 
-function loadState(){
+function ld(){
   const d=new URLSearchParams(location.search).get("d");
-  if(d){
-    try{
-      let o=JSON.parse(decodeURIComponent(escape(atob(d))));
-      if(o&&Array.isArray(o.members)){st=Object.assign(st,o);sv();ts("گروه از لینک بارگذاری شد")}
-    }catch(e){}
-    return;
-  }
-  try{
-    let r=localStorage.getItem(KEY);
-    if(r){let o=JSON.parse(r);if(o&&Array.isArray(o.members))st=Object.assign(st,o)}
-  }catch(e){}
+  if(d){try{let o=JSON.parse(decodeURIComponent(escape(atob(d))));if(o&&Array.isArray(o.members)){st=Object.assign(st,o);sv();ts("گروه بارگذاری شد")}}catch(e){}return}
+  try{let r=localStorage.getItem(K);if(r){let o=JSON.parse(r);if(o&&Array.isArray(o.members))st=Object.assign(st,o)}}catch(e){}
   if(!st.cards)st.cards={};
   if(!st.links)st.links={};
   if(!st.transfers)st.transfers={};
@@ -263,78 +222,51 @@ if(wa){
   if(wa.expand)wa.expand();
   if(wa.colorScheme==="light")document.body.classList.add("light");
   const u=(wa.initDataUnsafe&&wa.initDataUnsafe.user)||wa.user;
-  if(u&&(u.first_name||u.username)){
-    ename=u.first_name||u.username;
-    $("ub").textContent="✅ ورود یکپارچه با ایتا: "+ename;
-  }else{
-    $("ub").textContent="✅ ورود یکپارچه با ایتا فعال است";
-  }
-  if(wa.BackButton){
-    wa.BackButton.onClick(()=>{window.history.back()});
-  }
+  if(u&&(u.first_name||u.username)){ename=u.first_name||u.username;$("ub").textContent="✅ ورود یکپارچه با ایتا: "+ename}
+  else $("ub").textContent="✅ ورود یکپارچه با ایتا فعال است";
+  if(wa.BackButton)wa.BackButton.onClick(()=>{window.history.back()});
 }else{
   $("ub").textContent="✅ آماده است (پیش‌نمایش مرورگر)";
 }
 
 function go(tab){
-  const valid=["home","analytics","link","about"];
-  if(!valid.includes(tab))tab="home";
+  const ok=["home","ana","lnk","abt"];
+  if(!ok.includes(tab))tab="home";
   document.querySelectorAll(".p").forEach(p=>p.classList.remove("on"));
   document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("on"));
-  $("page-"+tab).classList.add("on");
-  $("nav-"+tab).classList.add("on");
-  const hash=tab==="home"?"#/":"#/"+tab;
-  if(location.hash!==hash)location.hash=hash;
-  if(wa&&wa.BackButton){
-    if(tab==="home")wa.BackButton.hide();
-    else wa.BackButton.show();
-  }
-  if(tab==="analytics")an();
-  if(tab==="link")$("lb").innerHTML="";
+  $("p-"+tab).classList.add("on");
+  $("n-"+tab).classList.add("on");
+  const h=tab==="home"?"#/":"#/"+tab;
+  if(location.hash!==h)location.hash=h;
+  if(wa&&wa.BackButton){tab==="home"?wa.BackButton.hide():wa.BackButton.show()}
+  if(tab==="ana")an();
+  if(tab==="lnk")$("lb").innerHTML="";
 }
-function onRouteChange(){
-  const h=(window.location.hash||"#/").replace("#/","").replace("#","");
-  const tab=["home","analytics","link","about"].includes(h)?h:"home";
-  go(tab);
+function route(){
+  const h=(location.hash||"#/").replace("#/","").replace("#","");
+  go(["home","ana","lnk","abt"].includes(h)?h:"home");
 }
-window.addEventListener("popstate",onRouteChange);
-window.addEventListener("hashchange",onRouteChange);
+window.addEventListener("hashchange",route);
+window.addEventListener("popstate",route);
 
-function toggleTheme(){document.body.classList.toggle("light");ts("تم تغییر کرد")}
-function closeModal(){$("md").classList.remove("on")}
-
-function addM(){
-  let v=$("mn").value.trim();if(!v)return;
-  if(st.members.includes(v)){ts("این نام قبلاً اضافه شده");return}
-  st.members.push(v);$("mn").value="";sv();rn();
-}
-function dM(i){
-  let n=st.members[i];
-  st.members.splice(i,1);
-  st.expenses=st.expenses.filter(e=>e.payer!==n);
-  if(st.cards)delete st.cards[n];
-  if(st.links)delete st.links[n];
-  sv();rn();
-}
-function setCard(i,val){let n=st.members[i];if(!n)return;if(!st.cards)st.cards={};st.cards[n]=val.trim();sv()}
-function setLink(i,val){let n=st.members[i];if(!n)return;if(!st.links)st.links={};st.links[n]=val.trim();sv()}
-function toggleCards(){
+function addM(){let v=$("mn").value.trim();if(!v||st.members.includes(v))return;st.members.push(v);$("mn").value="";sv();rn()}
+function delM(i){let n=st.members[i];st.members.splice(i,1);st.expenses=st.expenses.filter(e=>e.payer!==n);delete st.cards[n];delete st.links[n];sv();rn()}
+function setC(i,v){let n=st.members[i];if(n){st.cards[n]=v.trim();sv()}}
+function setL(i,v){let n=st.members[i];if(n){st.links[n]=v.trim();sv()}}
+function tglCards(){
   let b=$("cardsBox");
   if(b.style.display==="none"){
     b.style.display="block";
     b.innerHTML=st.members.length?st.members.map((m,i)=>`
-      <div style="margin-bottom:7px;padding-bottom:6px;border-bottom:1px dashed var(--bd)">
-        <div style="font-size:.75rem;color:var(--m);margin-bottom:3px">${m}</div>
-        <input value="${(st.cards&&st.cards[m])||''}" placeholder="کارت ${m} (اختیاری)" oninput="setCard(${i},this.value)" style="margin-bottom:4px"/>
-        <input value="${(st.links&&st.links[m])||''}" placeholder="لینک درگاه پرداخت ${m} (اختیاری)" oninput="setLink(${i},this.value)"/>
-      </div>
-    `).join(""):`<div class="e">اول عضو اضافه کنید</div>`;
-  }else{
-    b.style.display="none";
-  }
+      <div style="margin-bottom:6px;padding-bottom:5px;border-bottom:1px dashed var(--bd)">
+        <div style="font-size:.73rem;color:var(--m)">${m}</div>
+        <input value="${st.cards[m]||''}" placeholder="کارت ${m}" oninput="setC(${i},this.value)" style="margin:3px 0"/>
+        <input value="${st.links[m]||''}" placeholder="لینک درگاه ${m}" oninput="setL(${i},this.value)"/>
+      </div>`).join(""):`<div class="e">اول عضو اضافه کن</div>`;
+  }else b.style.display="none";
 }
-function getCard(name){return (st.cards&&st.cards[name])||st.card||""}
-function getLink(name){return (st.links&&st.links[name])||st.payLink||""}
+const cardOf=n=>(st.cards&&st.cards[n])||st.card||"";
+const linkOf=n=>(st.links&&st.links[n])||st.plink||"";
 
 function rP(){
   let b=$("pt");
@@ -342,33 +274,29 @@ function rP(){
   b.style.display="flex";
   b.innerHTML=st.members.map(m=>`<label><input type="checkbox" class="pc" value="${m}" checked style="width:auto"/> ${m}</label>`).join("");
 }
-
 function addE(){
-  if(st.members.length<2){ts("حداقل ۲ عضو اضافه کنید");return}
+  if(st.members.length<2){ts("حداقل ۲ عضو");return}
   let p=$("py").value,a=+$("am").value,ti=$("ti").value.trim()||"هزینه",ca=$("ct").value;
-  if(!p||a<=0){ts("مبلغ معتبر وارد کنید");return}
+  if(!p||a<=0){ts("مبلغ معتبر بده");return}
   let ps=[...st.members];
-  if($("md0").value==="some"){
-    ps=[...document.querySelectorAll(".pc:checked")].map(x=>x.value);
-    if(!ps.length){ts("حداقل یک نفر را انتخاب کنید");return}
-  }
+  if($("md0").value==="some"){ps=[...document.querySelectorAll(".pc:checked")].map(x=>x.value);if(!ps.length){ts("یک نفر را انتخاب کن");return}}
   st.expenses.push({payer:p,amount:a,title:ti,category:ca,parts:ps});
-  $("am").value="";$("ti").value="";sv();rn();ts("هزینه ثبت شد");
+  $("am").value="";$("ti").value="";sv();rn();ts("ثبت شد");
 }
-function dE(i){st.expenses.splice(i,1);sv();rn()}
+function delE(i){st.expenses.splice(i,1);sv();rn()}
 
 function calc(){
   if(st.members.length<2||!st.expenses.length)return[];
   let bal={};st.members.forEach(m=>bal[m]=0);
   st.expenses.forEach(e=>{
-    let ps=(e.parts&&e.parts.length)?e.parts:st.members;
+    let ps=e.parts&&e.parts.length?e.parts:st.members;
     bal[e.payer]+=e.amount;
     ps.forEach(p=>{if(bal[p]!==undefined)bal[p]-=e.amount/ps.length});
   });
   let net=Object.entries(bal).map(([n,b])=>({n,b:Math.round(b)})).filter(x=>Math.abs(x.b)>1);
-  let out=[],i=0,j=0;
   let deb=net.filter(x=>x.b<0).map(x=>({name:x.n,balance:x.b}));
   let cre=net.filter(x=>x.b>0).map(x=>({name:x.n,balance:x.b}));
+  let out=[],i=0,j=0;
   while(i<deb.length&&j<cre.length){
     let pay=Math.min(-deb[i].balance,cre[j].balance);
     out.push({from:deb[i].name,to:cre[j].name,amount:pay});
@@ -378,220 +306,49 @@ function calc(){
   }
   return out;
 }
-
-function trKey(t){return t.from+"|"+t.to+"|"+t.amount}
+const keyOf=t=>t.from+"|"+t.to+"|"+t.amount;
 
 function rn(){
-  $("gn").value=st.gn;$("bg").value=st.bg||"";$("gcard").value=st.card||"";$("gplink").value=st.payLink||"";
+  $("gn").value=st.gn;$("bg").value=st.bg||"";$("gcard").value=st.card||"";$("glink").value=st.plink||"";
   let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  $("bdb").innerHTML=st.bg>0?`<div class="br"><div><span>مصرف بودجه (${Math.min(100,Math.round(tot/st.bg*100))}%)</span><span>${tot.toLocaleString()}/${st.bg.toLocaleString()} ت</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,Math.round(tot/st.bg*100))}%;background:${tot>st.bg?'var(--r)':'linear-gradient(90deg,#ff7a00,#22c55e)'}"></div></div></div>`:"";
-  $("ml").innerHTML=st.members.length?st.members.map((m,i)=>`<span>${m}<b onclick="dM(${i})">×</b></span>`).join(""):`<div class="e">عضوی اضافه نشده</div>`;
+  $("bdb").innerHTML=st.bg>0?`<div class="br"><div><span>بودجه (${Math.min(100,Math.round(tot/st.bg*100))}%)</span><span>${tot.toLocaleString()}/${st.bg.toLocaleString()}</span></div><div class="tr"><div class="fl" style="width:${Math.min(100,Math.round(tot/st.bg*100))}%"></div></div></div>`:"";
+  $("ml").innerHTML=st.members.length?st.members.map((m,i)=>`<span>${m}<b onclick="delM(${i})">×</b></span>`).join(""):`<div class="e">عضوی نیست</div>`;
   $("py").innerHTML=st.members.map(m=>`<option value="${m}">پرداخت‌کننده: ${m}</option>`).join("");
   rP();
-  let q=($("q").value||"").trim();
-  let list=st.expenses.map((e,i)=>({e,i})).filter(({e})=>!q||e.title.includes(q)||e.category.includes(q)||e.payer.includes(q));
-  $("ec").textContent=`(${st.expenses.length})`;
-  $("el").innerHTML=list.length?list.map(({e,i})=>`<div class="it"><div><b>${e.payer}</b> بابت ${e.title} <small style="color:var(--m)">(${e.category})</small> <span onclick="dE(${i})" style="color:var(--r);cursor:pointer">[حذف]</span></div><div style="color:var(--a);font-weight:bold">${e.amount.toLocaleString()} ت</div></div>`).join(""):`<div class="e">هزینه‌ای یافت نشد</div>`;
+  $("el").innerHTML=st.expenses.length?st.expenses.map((e,i)=>`<div class="it"><div><b>${e.payer}</b> بابت ${e.title} <small style="color:var(--m)">(${e.category})</small> <span onclick="delE(${i})" style="color:var(--r)">[حذف]</span></div><div style="color:var(--a)">${e.amount.toLocaleString()}</div></div>`).join(""):`<div class="e">هزینه‌ای نیست</div>`;
 
   let tr=calc();lastTr=tr;
   $("sl").innerHTML=tr.length?tr.map((t,i)=>{
-    let key=trKey(t),info=(st.transfers&&st.transfers[key])||{},card=getCard(t.to),link=getLink(t.to);
-    let statusHtml="",actionHtml="";
-    if(info.status==="done"){
-      statusHtml=`<div><span class="ok-b">✅ تسویه‌شده و تایید دریافت (${info.date||''})</span></div>`;
-      actionHtml=`<div class="g2" style="margin-top:5px"><button class="s" style="padding:6px;font-size:.75rem" onclick="undoPay(${i})">بازنشانی وضعیت</button></div>`;
-    }else if(info.status==="pending"){
-      statusHtml=`<div><span class="pend-b">⏳ در انتظار تایید دریافت‌کننده — کد پیگیری: ${info.ref||'-'} (${info.date||''})</span></div>`;
-      actionHtml=`<div class="g2" style="margin-top:5px"><button class="g" style="padding:6px;font-size:.75rem" onclick="confirmPay(${i})">تایید دریافت وجه ✅</button><button class="s" style="padding:6px;font-size:.75rem" onclick="undoPay(${i})">انصراف</button></div>`;
+    let k=keyOf(t),inf=(st.transfers[k])||{},card=cardOf(t.to),lnk=linkOf(t.to);
+    let stH="",ac="";
+    if(inf.status==="done"){
+      stH=`<div><span class="ok-b">✅ تسویه‌شده و تایید دریافت (${inf.date||''})</span></div>`;
+      ac=`<div class="g2" style="margin-top:5px"><button class="s" style="padding:6px;font-size:.74rem" onclick="undo(${i})">بازنشانی</button></div>`;
+    }else if(inf.status==="pending"){
+      stH=`<div><span class="pend-b">⏳ منتظر تایید دریافت‌کننده — پیگیری: ${inf.ref||'-'}</span></div>`;
+      ac=`<div class="g2" style="margin-top:5px"><button class="g" style="padding:6px;font-size:.74rem" onclick="conf(${i})">تایید دریافت ✅</button><button class="s" style="padding:6px;font-size:.74rem" onclick="undo(${i})">انصراف</button></div>`;
     }else{
-      let linkBtn=link?`<div style="margin-top:5px"><button class="b" style="width:100%;padding:7px;font-size:.76rem" onclick="openGateway(${i})">💳 پرداخت آنلاین مستقیم به طلبکار (openLink)</button></div>`:"";
-      actionHtml=linkBtn+`<div class="g2" style="margin-top:5px"><button class="b" style="padding:6px;font-size:.75rem" onclick="copyPayInfo(${i})">کپی کارت و مبلغ</button><button class="g" style="padding:6px;font-size:.75rem" onclick="openPayModal(${i})">اعلام واریز</button></div>`;
+      let lnkB=lnk?`<div style="margin-top:5px"><button class="b" style="width:100%;padding:6px;font-size:.75rem" onclick="openGw(${i})">💳 پرداخت آنلاین به طلبکار (openLink)</button></div>`:"";
+      ac=lnkB+`<div class="g2" style="margin-top:5px"><button class="b" style="padding:6px;font-size:.74rem" onclick="cpInfo(${i})">کپی کارت/مبلغ</button><button class="g" style="padding:6px;font-size:.74rem" onclick="openPayM(${i})">اعلام واریز</button></div>`;
     }
     return `<div class="stv">
-      <div class="stv-head"><span><b>${t.from}</b> باید به <b>${t.to}</b> بدهد</span><b class="amt">${t.amount.toLocaleString()} ت</b></div>
-      <div class="stv-card">کارت مقصد (${t.to}): ${card?`<b>${card}</b>`:'<span style="color:var(--r)">ثبت نشده</span>'}${link?'<br/>✅ لینک درگاه پرداخت شخصی ثبت شده':''}</div>
-      ${statusHtml}${actionHtml}
+      <div class="stv-head"><span><b>${t.from}</b> ➔ <b>${t.to}</b></span><b style="color:var(--a)">${t.amount.toLocaleString()} ت</b></div>
+      <div class="stv-card">کارت ${t.to}: ${card?`<b>${card}</b>`:'<span style="color:var(--r)">ثبت نشده</span>'}${lnk?' ✅ درگاه شخصی دارد':''}</div>
+      ${stH}${ac}
     </div>`;
-  }).join(""):`<div class="e">تسویه‌ای نیست (یا حساب‌ها صاف است ✅)</div>`;
+  }).join(""):`<div class="e">تسویه‌ای نیست ✅</div>`;
 
-  if(st.codeOk){
-    $("codeStatus").innerHTML=`<div class="ok-b">✅ کد EITAA100 معتبر است (فاکتور آزمایشی: ۰ تومان — بدون تراکنش بانکی)</div>`;
-  }else{
-    $("codeStatus").innerHTML="";
-  }
+  $("codeStatus").innerHTML=st.codeOk?`<div class="ok-b">✅ کد EITAA100 معتبر (آزمایشی: ۰ تومان — بدون تراکنش بانکی)</div>`:"";
 }
 
-function openGateway(i){
+function openGw(i){
   let t=lastTr[i];if(!t)return;
-  let u=getLink(t.to);
-  if(!u){ts("لینک درگاهی برای این عضو ثبت نشده");return}
+  let u=linkOf(t.to);if(!u){ts("لینک درگاهی ثبت نشده");return}
   if(!/^https?:\/\//i.test(u))u="https://"+u;
-  if(wa&&wa.openLink){wa.openLink(u);}
-  else{window.open(u,"_blank");}
-  ts("درگاه پرداخت طلبکار باز شد (مستقیم به حساب خودش)");
+  if(wa&&wa.openLink)wa.openLink(u);else window.open(u,"_blank");
+  ts("درگاه طلبکار باز شد");
 }
-
-function copyPayInfo(i){
+function cpInfo(i){
   let t=lastTr[i];if(!t)return;
-  let card=getCard(t.to),link=getLink(t.to);
-  let txt=`شماره کارت مقصد: ${card||'---'}\nمبلغ: ${t.amount.toLocaleString()} تومان\nبابت تسویه تراز (از ${t.from} به ${t.to})`+(link?`\nلینک درگاه پرداخت: ${link}`:'');
-  navigator.clipboard&&navigator.clipboard.writeText(txt);
-  ts("اطلاعات پرداخت کپی شد");
-}
-
-function openPayModal(i){
-  let t=lastTr[i];if(!t)return;
-  pendingIdx=i;
-  let card=getCard(t.to),link=getLink(t.to);
-  $("mdTitle").textContent="💳 اعلام واریز / پرداخت";
-  $("mdBody").innerHTML=`<b>از:</b> ${t.from}<br/><b>به:</b> ${t.to}<br/><b>مبلغ:</b> ${t.amount.toLocaleString()} تومان<br/><b>کارت مقصد:</b> ${card?`<span style="color:var(--a);font-weight:bold">${card}</span>`:'<span style="color:var(--r)">ثبت نشده</span>'}<br/>${link?`<b>لینک درگاه:</b> <span style="color:var(--b)">ثبت شده</span><br/>`:''}<br/>پس از واریز واقعی (کارت‌به‌کارت یا پرداخت با درگاه طلبکار)، شماره پیگیری یا ۴ رقم آخر کارت را وارد کنید:`;
-  $("mdActions").innerHTML=`<input id="refInput" placeholder="شماره پیگیری / ۴ رقم آخر کارت" style="margin-bottom:6px"/><button class="g" style="width:100%" onclick="submitPay()">ثبت اعلام واریز</button>`;
-  $("md").classList.add("on");
-}
-
-function submitPay(){
-  let i=pendingIdx;if(i==null)return;
-  let t=lastTr[i];if(!t)return;
-  let inp=$("refInput");
-  let ref=inp?inp.value.trim():"";
-  if(!ref){ts("شماره پیگیری را وارد کنید");return}
-  if(!st.transfers)st.transfers={};
-  st.transfers[trKey(t)]={status:"pending",ref,date:new Date().toLocaleDateString("fa-IR")};
-  sv();closeModal();rn();ts("واریز اعلام شد؛ منتظر تایید دریافت‌کننده");
-}
-
-function confirmPay(i){
-  let t=lastTr[i];if(!t)return;
-  if(!st.transfers)st.transfers={};
-  let key=trKey(t);
-  st.transfers[key]=Object.assign({},st.transfers[key],{status:"done",date:new Date().toLocaleDateString("fa-IR")});
-  sv();rn();ts("دریافت وجه تایید شد ✅");
-}
-
-function undoPay(i){
-  let t=lastTr[i];if(!t)return;
-  if(st.transfers)delete st.transfers[trKey(t)];
-  sv();rn();ts("وضعیت تسویه بازنشانی شد");
-}
-
-function an(){
-  let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  let avg=st.members.length?Math.round(tot/st.members.length):0;
-  let mx=st.expenses.reduce((m,e)=>Math.max(m,e.amount),0);
-  $("s1").textContent=tot.toLocaleString()+" ت";
-  $("s2").textContent=avg.toLocaleString()+" ت";
-  $("s3").textContent=st.expenses.length;
-  $("s4").textContent=mx.toLocaleString()+" ت";
-  let pm={};st.members.forEach(m=>pm[m]=0);
-  st.expenses.forEach(e=>{if(pm[e.payer]!==undefined)pm[e.payer]+=e.amount});
-  let mp=Math.max(...Object.values(pm),1);
-  $("c1").innerHTML=st.members.length?Object.entries(pm).map(([m,v])=>`<div class="br"><div><span>${m}</span><span>${v.toLocaleString()} ت</span></div><div class="tr"><div class="fl" style="width:${Math.round(v/mp*100)}%"></div></div></div>`).join(""):`<div class="e">عضوی نیست</div>`;
-  let bc={};st.expenses.forEach(e=>{let c=e.category||"سایر";bc[c]=(bc[c]||0)+e.amount});
-  let mc=Math.max(...Object.values(bc),1);
-  $("c2").innerHTML=Object.keys(bc).length?Object.entries(bc).map(([c,v])=>`<div class="br"><div><span>${c}</span><span>${v.toLocaleString()} ت</span></div><div class="tr"><div class="fl" style="width:${Math.round(v/mc*100)}%"></div></div></div>`).join(""):`<div class="e">هزینه‌ای نیست</div>`;
-}
-
-function reportText(){
-  let tr=calc(),tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  let tx=`📊 گزارش تراز (${st.gn})\nمجموع خرج: ${tot.toLocaleString()} تومان\n\n💸 تسویه بهینه:\n`;
-  tr.forEach(t=>{
-    let card=getCard(t.to),link=getLink(t.to);
-    tx+=`• ${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان${card?` (کارت: ${card})`:''}`;
-    if(link)tx+=`\n  لینک پرداخت: ${link}`;
-    tx+="\n";
-  });
-  tx+=`\nساخته‌شده با برنامک تراز در ایتا`;
-  return tx;
-}
-function cp(){navigator.clipboard&&navigator.clipboard.writeText(reportText());ts("گزارش کپی شد!")}
-function shareRep(){
-  let tx=reportText();
-  if(navigator.share){navigator.share({title:"گزارش تراز",text:tx}).catch(()=>{});}
-  else{cp();}
-}
-
-function mkL(){
-  let u=location.origin+location.pathname+"?d="+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(st)))));
-  $("lb").innerHTML=`<input id="lu" readonly value="${u}" style="margin-bottom:5px"/><button style="width:100%" onclick="$('lu').select();navigator.clipboard&&navigator.clipboard.writeText($('lu').value);ts('لینک کپی شد')">کپی لینک گروه</button>`;
-}
-
-function rcp(){
-  let c=$("cv"),x=c.getContext("2d"),W=c.width,H=c.height;
-  x.fillStyle="#101626";x.fillRect(0,0,W,H);
-  x.fillStyle="#ff7a00";x.fillRect(0,0,W,12);
-  x.fillStyle="#fff";x.font="bold 30px Tahoma";x.textAlign="center";x.fillText("رسید تسویه تراز",W/2,65);
-  let tot=st.expenses.reduce((s,e)=>s+e.amount,0);
-  x.fillStyle="#ff9a2e";x.font="20px Tahoma";x.fillText(`${st.gn} | مجموع: ${tot.toLocaleString()} تومان`,W/2,108);
-  x.textAlign="right";x.fillStyle="#fff";x.font="19px Tahoma";let y=170;
-  calc().forEach(t=>{x.fillText(`${t.from} ➔ ${t.to} : ${t.amount.toLocaleString()} تومان`,W-35,y);y+=38});
-  x.fillStyle="#9fb0c9";x.font="16px Tahoma";x.textAlign="center";
-  x.fillText("تسویه واقعی کارت‌به‌کارت / درگاه شخصی طلبکار",W/2,H-32);
-  let a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="taraz-receipt.png";a.click();
-  ts("رسید تصویری دانلود شد!");
-}
-
-function demo(){
-  st={gn:"سفر شمال",bg:2500000,card:"6037-9977-1234-5678",payLink:"",cards:{},links:{},members:["آرمین","سارا","علی","مریم"],transfers:{},codeOk:false,expenses:[
-    {payer:"آرمین",amount:400000,title:"بنزین",category:"سفر",parts:["آرمین","سارا","علی","مریم"]},
-    {payer:"سارا",amount:850000,title:"شام رستوران",category:"غذا",parts:["آرمین","سارا","علی","مریم"]},
-    {payer:"علی",amount:600000,title:"اجاره ویلا",category:"اقامت",parts:["آرمین","سارا","علی","مریم"]}
-  ]};
-  sv();rn();ts("نمونه سفر بارگذاری شد");
-}
-
-function rst(){
-  if(!confirm("همه اطلاعات پاک شود؟"))return;
-  st={gn:"گروه بدون نام",bg:0,card:"",payLink:"",cards:{},links:{},members:[],expenses:[],transfers:{},codeOk:false};
-  sv();rn();ts("پاک شد");
-}
-
-function applyCode(){
-  let code=($("cd").value||"").trim().toUpperCase();
-  if(code==="EITAA100"){
-    st.codeOk=true;sv();rn();ts("کد EITAA100 معتبر است (آزمایشی)");
-  }else{
-    st.codeOk=false;sv();
-    $("codeStatus").innerHTML=`<div style="color:var(--r);font-size:.78rem">❌ کد نامعتبر است. کد داوران: EITAA100</div>`;
-    ts("کد نامعتبر است");
-  }
-}
-}
-
-function previewInvoice(){
-  let code=($("cd").value||"").trim().toUpperCase();
-  if(code!=="EITAA100"){ts("ابتدا کد EITAA100 را بررسی کنید");return}
-  st.codeOk=true;sv();rn();
-  $("mdTitle").textContent="🧾 پیش‌نمایش فاکتور آزمایشی داوران";
-  $("mdBody").innerHTML=`
-    <b>عنوان:</b> اشتراک ویژه هاب مالی تراز<br/>
-    <b>کد تخفیف:</b> EITAA100 (۱۰۰٪)<br/>
-    <b>مبلغ اصلی:</b> ۵۰,۰۰۰ تومان<br/>
-    <b>مبلغ قابل پرداخت:</b> <span style="color:var(--g);font-weight:bold">۰ تومان</span><br/><br/>
-    <span style="color:#ffbe55">این فقط فاکتور آزمایشی برای بررسی داوران است و هیچ تراکنش بانکی واقعی انجام نمی‌شود.</span>
-  `;
-  $("mdActions").innerHTML=`<button class="s" style="width:100%" onclick="closeModal()">متوجه شدم (بدون تراکنش واقعی)</button>`;
-  $("md").classList.add("on");
-}
-
-function openExternalPay(){
-  let code=($("cd").value||"").trim().toUpperCase();
-  if(code!=="EITAA100"){ts("کد داوران EITAA100 را وارد کنید");return}
-  let u="https://arminasaki558-droid.github.io/dang-gir/pay.html?code=EITAA100";
-  if(wa&&wa.openLink){
-    wa.openLink(u);
-    st.codeOk=true;sv();rn();
-  }else{
-    window.open(u,"_blank");
-    ts("صفحه درگاه آزمایشی باز شد");
-  }
-}
-
-loadState();
-if(ename&&!st.members.length){st.members.push(ename);sv()}
-rn();
-onRouteChange();
-</script>
-</body>
-</html>
-                              
-  
+  let c=cardOf(t.to),l=linkOf(t.to);
+  let txt=`کارت مقصد (${t.to}): ${c||'---'}\nمبلغ: ${t.amount.toLocaleString()} تومان`+(l?`\nلینک درگا
